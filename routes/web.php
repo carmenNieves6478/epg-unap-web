@@ -1,10 +1,5 @@
 <?php
-
+use App\Http\Controllers\Web\HomeController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('Home', [
-        'institucion' => 'Escuela de Posgrado - UNA Puno',
-    ]);
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
