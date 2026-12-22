@@ -11,6 +11,7 @@ const mobileOpen = ref(false);
 const openMobileAccordion = ref(null);
 const openMobileSubgroup = ref(null);
 const mobileServicesOpen = ref(false);
+const isScrolled = ref(false);
 const searchQuery = ref('');
 let closeTimer = null;
 
@@ -160,10 +161,19 @@ function handleOutsideClick(event) {
     }
 }
 
-onMounted(() => document.addEventListener('pointerdown', handleOutsideClick));
+function handleScroll() {
+    isScrolled.value = window.scrollY > 24;
+}
+
+onMounted(() => {
+    document.addEventListener('pointerdown', handleOutsideClick);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+});
 onBeforeUnmount(() => {
     if (closeTimer) clearTimeout(closeTimer);
     document.removeEventListener('pointerdown', handleOutsideClick);
+    window.removeEventListener('scroll', handleScroll);
 });
 </script>
 
@@ -176,11 +186,14 @@ onBeforeUnmount(() => {
             pinnedDesktopMenu = null;
         "
     >
-        <!-- NIVEL 2: Sub-barra superior (solo escritorio >= xl) -->
-        <div class="hidden border-b border-white/10 bg-primary-dark xl:block">
-            <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-2 text-xs">
+        <!-- NIVEL 2: Sub-barra superior (solo escritorio >= xl, se oculta al hacer scroll) -->
+        <div
+            v-show="!isScrolled"
+            class="hidden border-b border-white/15 bg-primary-dark xl:block"
+        >
+            <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-2 text-[13px]">
                 <div class="flex items-center gap-2">
-                    <span class="mr-2 text-[11px] font-bold tracking-wider uppercase text-white">
+                    <span class="mr-2 text-xs font-bold tracking-wider uppercase text-white">
                         Accesos
                     </span>
 
@@ -194,14 +207,14 @@ onBeforeUnmount(() => {
                             class="flex items-center gap-1 rounded-md px-3 py-1.5 font-medium transition-colors"
                             :class="
                                 openDesktopMenu === 'servicios'
-                                    ? 'bg-white/20 text-white'
-                                    : 'bg-white/10 text-white/95 hover:bg-white/20 hover:text-white'
+                                    ? 'bg-white/25 text-white'
+                                    : 'bg-white/15 text-white hover:bg-white/25'
                             "
                             :aria-expanded="openDesktopMenu === 'servicios'"
                             @click="toggleDesktopClick('servicios')"
                         >
                             Servicios
-                            <svg class="h-3 w-3 opacity-80" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                 <path
                                     fill-rule="evenodd"
                                     d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
@@ -213,14 +226,14 @@ onBeforeUnmount(() => {
                             v-show="openDesktopMenu === 'servicios'"
                             class="absolute left-0 top-full z-50 w-48 pt-1.5"
                         >
-                            <div class="rounded-xl border border-subtle bg-surface p-1.5 shadow-lg">
+                            <div class="rounded-xl rounded-tl-none border border-subtle bg-surface p-1.5 shadow-lg">
                                 <a
                                     v-for="item in serviceItems"
                                     :key="item.label"
                                     :href="item.href"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="group block px-3 py-1.5 text-xs font-medium text-secondary-text transition-colors hover:text-primary"
+                                    class="group block px-3 py-2 text-[13px] font-medium text-secondary-text transition-colors hover:text-primary"
                                     @click="closeAll"
                                 >
                                     <span class="relative inline-block py-0.5">
@@ -238,11 +251,12 @@ onBeforeUnmount(() => {
                         v-for="item in utilityLinks"
                         :key="item.href"
                         :href="item.href"
+                        :aria-current="isUrlActive(item.href) ? 'page' : undefined"
                         class="rounded-md px-3 py-1.5 font-medium transition-colors"
                         :class="
                             isUrlActive(item.href)
-                                ? 'bg-white/20 text-white'
-                                : 'bg-white/10 text-white/95 hover:bg-white/20 hover:text-white'
+                                ? 'bg-white/25 text-white ring-1 ring-white/30'
+                                : 'bg-white/15 text-white hover:bg-white/25'
                         "
                     >
                         {{ item.label }}
@@ -251,7 +265,7 @@ onBeforeUnmount(() => {
 
                 <form class="relative flex items-center" @submit.prevent="submitSearch">
                     <svg
-                        class="pointer-events-none absolute left-3.5 h-3.5 w-3.5 text-white/80"
+                        class="pointer-events-none absolute left-3.5 h-4 w-4 text-white/90"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -266,19 +280,23 @@ onBeforeUnmount(() => {
                         type="search"
                         placeholder="¿En qué podemos ayudarte?"
                         aria-label="Buscar en el sitio"
-                        class="w-60 rounded-full border border-transparent bg-white/10 py-1.5 pl-9 pr-4 text-xs text-white placeholder:text-white/80 outline-none transition focus:border-white/30 focus:bg-white/15"
+                        class="w-64 rounded-full border border-white/20 bg-white/15 py-1.5 pl-10 pr-4 text-[13px] text-white placeholder:text-white/85 outline-none transition focus:border-white/50 focus:bg-white/20"
                     />
                 </form>
             </div>
         </div>
 
         <!-- NIVEL 1: Barra principal -->
-        <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <div
+            class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 transition-all duration-200 sm:px-6"
+            :class="isScrolled ? 'py-2' : 'py-3'"
+        >
             <Link href="/" class="flex shrink-0 items-center gap-2.5" @click="closeAll">
                 <img
                     src="/images/logo.png"
                     alt="Logo EPG UNA Puno"
-                    class="h-11 w-auto shrink-0 object-contain"
+                    class="w-auto shrink-0 object-contain transition-all duration-200"
+                    :class="isScrolled ? 'h-9' : 'h-11'"
                 />
                 <div class="leading-none text-white">
                     <span class="block font-display text-[9px] font-bold tracking-[0.18em] uppercase text-white/90">
@@ -299,11 +317,12 @@ onBeforeUnmount(() => {
                     <Link
                         v-if="!item.items"
                         :href="item.href"
-                        class="group relative whitespace-nowrap px-2.5 py-2 text-sm font-medium transition-colors"
+                        :aria-current="isNavItemActive(item) ? 'page' : undefined"
+                        class="group relative whitespace-nowrap px-2.5 py-2 text-[15px] font-medium transition-colors"
                         :class="
                             isNavItemActive(item)
-                                ? 'text-white'
-                                : 'text-white/90 hover:text-white'
+                                ? 'font-semibold text-white'
+                                : 'text-white/95 hover:text-white'
                         "
                     >
                         {{ item.label }}
@@ -325,22 +344,29 @@ onBeforeUnmount(() => {
                     >
                         <button
                             type="button"
-                            class="group relative flex items-center gap-1 whitespace-nowrap px-2.5 py-2 text-sm font-medium transition-colors"
+                            class="group relative flex items-center gap-1.5 whitespace-nowrap px-2.5 py-2 text-[15px] font-medium transition-colors"
                             :class="
                                 isNavItemActive(item) || openDesktopMenu === item.key
-                                    ? 'text-white'
-                                    : 'text-white/90 hover:text-white'
+                                    ? 'font-semibold text-white'
+                                    : 'text-white/95 hover:text-white'
                             "
+                            :aria-current="isNavItemActive(item) ? 'page' : undefined"
                             :aria-expanded="openDesktopMenu === item.key"
                             @click="toggleDesktopClick(item.key)"
                         >
-                            {{ item.label }}
+                            <span>{{ item.label }}</span>
+                            <span
+                                v-if="item.key === 'admision'"
+                                class="rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white"
+                            >
+                                2027
+                            </span>
                             <svg
                                 class="h-3.5 w-3.5 transition-transform duration-200"
                                 :class="
                                     openDesktopMenu === item.key
                                         ? 'rotate-180 text-white'
-                                        : 'text-white/75 group-hover:text-white'
+                                        : 'text-white/85 group-hover:text-white'
                                 "
                                 viewBox="0 0 20 20"
                                 fill="currentColor"
@@ -367,7 +393,10 @@ onBeforeUnmount(() => {
                             class="absolute top-full z-50 w-64 pt-1.5"
                             :class="item.key === 'idiomas' ? 'right-0' : 'left-0'"
                         >
-                            <div class="rounded-xl border border-subtle bg-surface p-1.5 shadow-lg">
+                            <div
+                                class="rounded-xl border border-subtle bg-surface p-1.5 shadow-lg"
+                                :class="item.key === 'idiomas' ? 'rounded-tr-none' : 'rounded-tl-none'"
+                            >
                                 <template v-for="(sub, idx) in item.items" :key="sub.href || idx">
                                 <!-- Subgrupo desplegable (Equipo de trabajo) -->
                                 <div v-if="sub.children">
@@ -480,7 +509,7 @@ onBeforeUnmount(() => {
             <div class="flex shrink-0 items-center xl:hidden">
                 <button
                     type="button"
-                    class="inline-flex items-center justify-center rounded-lg border border-white/25 p-2 text-white transition hover:bg-primary-dark"
+                    class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/30 p-2 text-white transition hover:bg-primary-dark"
                     :aria-label="mobileOpen ? 'Cerrar menú' : 'Abrir menú'"
                     :aria-expanded="mobileOpen"
                     @click="mobileOpen = !mobileOpen"
@@ -500,21 +529,23 @@ onBeforeUnmount(() => {
             v-show="mobileOpen"
             class="max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-subtle bg-surface px-4 py-4 xl:hidden"
         >
-            <form class="mb-4" @submit.prevent="submitSearch">
+            <form class="mb-3" @submit.prevent="submitSearch">
                 <input
                     v-model="searchQuery"
                     type="search"
                     placeholder="Buscar en la EPG..."
-                    class="w-full rounded-lg border border-subtle bg-page px-3 py-2 text-sm text-main outline-none focus:border-slate-400"
+                    aria-label="Buscar en el sitio"
+                    class="min-h-[44px] w-full rounded-lg border border-subtle bg-page px-3.5 py-2.5 text-sm text-main outline-none focus:border-slate-400"
                 />
             </form>
 
-            <div class="space-y-1">
+            <div class="space-y-0.5">
                 <template v-for="item in mainNav" :key="item.key">
                     <Link
                         v-if="!item.items"
                         :href="item.href"
-                        class="group block px-3 py-2 text-sm font-semibold transition-colors"
+                        :aria-current="isNavItemActive(item) ? 'page' : undefined"
+                        class="group flex min-h-[44px] items-center px-3 py-2 text-sm font-semibold transition-colors"
                         :class="
                             isNavItemActive(item)
                                 ? 'text-primary'
@@ -538,24 +569,38 @@ onBeforeUnmount(() => {
                     <div v-else>
                         <button
                             type="button"
-                            class="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-main hover:bg-muted-bg"
+                            class="flex min-h-[44px] w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors hover:bg-muted-bg"
+                            :class="
+                                isNavItemActive(item)
+                                    ? 'text-primary'
+                                    : 'text-main'
+                            "
+                            :aria-current="isNavItemActive(item) ? 'page' : undefined"
                             :aria-expanded="openMobileAccordion === item.key"
                             @click="toggleAccordion(item.key)"
                         >
-                            <span>{{ item.label }}</span>
-                            <span class="text-xs text-muted-text">
+                            <span class="flex items-center gap-2">
+                                <span>{{ item.label }}</span>
+                                <span
+                                    v-if="item.key === 'admision'"
+                                    class="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-primary"
+                                >
+                                    2027
+                                </span>
+                            </span>
+                            <span class="text-sm font-medium text-muted-text">
                                 {{ openMobileAccordion === item.key ? '−' : '+' }}
                             </span>
                         </button>
                         <div
                             v-show="openMobileAccordion === item.key"
-                            class="mt-1 space-y-1 pl-4"
+                            class="mt-0.5 space-y-0.5 pl-4"
                         >
                             <template v-for="(sub, idx) in item.items" :key="sub.href || idx">
                                 <div v-if="sub.children">
                                     <button
                                         type="button"
-                                        class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-secondary-text hover:bg-muted-bg"
+                                        class="flex min-h-[44px] w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-secondary-text hover:bg-muted-bg"
                                         :aria-expanded="openMobileSubgroup === sub.groupLabel"
                                         @click="
                                             openMobileSubgroup =
@@ -577,7 +622,8 @@ onBeforeUnmount(() => {
                                             v-for="child in sub.children"
                                             :key="child.href"
                                             :href="child.href"
-                                            class="group block py-1.5 pl-3 pr-3 text-xs transition-colors"
+                                            :aria-current="isUrlActive(child.href) ? 'page' : undefined"
+                                            class="group flex min-h-[44px] items-center pl-3 pr-3 text-sm transition-colors"
                                             :class="
                                                 isUrlActive(child.href)
                                                     ? 'font-medium text-primary'
@@ -602,7 +648,8 @@ onBeforeUnmount(() => {
                                 <Link
                                     v-else
                                     :href="sub.href"
-                                    class="group block px-3 py-1.5 text-sm transition-colors"
+                                    :aria-current="isUrlActive(sub.href) ? 'page' : undefined"
+                                    class="group flex min-h-[44px] items-center px-3 py-2 text-sm transition-colors"
                                     :class="
                                         isUrlActive(sub.href)
                                             ? 'font-medium text-primary'
@@ -628,44 +675,49 @@ onBeforeUnmount(() => {
                 </template>
             </div>
 
-            <!-- Sub-barra superior (Nivel 2) en fila horizontal color primario -->
-            <div class="mt-4 border-t border-subtle pt-3">
-                <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-primary">
+            <!-- Sub-barra superior (Nivel 2) en móvil: identidad granate oscuro y diseño sobrio -->
+            <div class="mt-4 rounded-xl bg-primary-dark p-2 text-white">
+                <p class="px-3 pb-1 pt-1.5 text-[11px] font-bold tracking-wider uppercase text-white/80">
+                    Accesos
+                </p>
+                <div class="space-y-0.5">
                     <button
                         type="button"
-                        class="inline-flex items-center gap-1 hover:underline"
+                        class="flex min-h-[44px] w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium text-white transition hover:bg-white/10"
                         :aria-expanded="mobileServicesOpen"
                         @click="mobileServicesOpen = !mobileServicesOpen"
                     >
-                        Servicios
-                        <span class="text-[10px]">{{ mobileServicesOpen ? '▲' : '▼' }}</span>
+                        <span>Servicios</span>
+                        <span class="text-sm">{{ mobileServicesOpen ? '−' : '+' }}</span>
                     </button>
+                    <div
+                        v-show="mobileServicesOpen"
+                        class="space-y-0.5 pl-3"
+                    >
+                        <a
+                            v-for="srv in serviceItems"
+                            :key="srv.label"
+                            :href="srv.href"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm text-white/90 transition hover:bg-white/10 hover:text-white"
+                            @click="closeAll"
+                        >
+                            {{ srv.label }}
+                        </a>
+                    </div>
+
                     <Link
                         v-for="item in utilityLinks"
                         :key="item.href"
                         :href="item.href"
-                        class="hover:underline"
+                        :aria-current="isUrlActive(item.href) ? 'page' : undefined"
+                        class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium transition hover:bg-white/10"
+                        :class="isUrlActive(item.href) ? 'bg-white/15 text-white' : 'text-white/90 hover:text-white'"
                         @click="closeAll"
                     >
                         {{ item.label }}
                     </Link>
-                </div>
-
-                <div
-                    v-show="mobileServicesOpen"
-                    class="mt-2 grid grid-cols-2 gap-1.5 rounded-lg bg-primary-soft p-2"
-                >
-                    <a
-                        v-for="srv in serviceItems"
-                        :key="srv.label"
-                        :href="srv.href"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="rounded-md px-2.5 py-1.5 text-center text-xs font-medium text-primary hover:bg-surface"
-                        @click="closeAll"
-                    >
-                        {{ srv.label }}
-                    </a>
                 </div>
             </div>
         </div>
