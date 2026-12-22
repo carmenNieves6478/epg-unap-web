@@ -4,9 +4,57 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
-    --color-epg-primary: #7c1328;
-    --color-epg-primary-dark: #5b0d1d;
-    --color-epg-accent: #0f766e;
-    --color-epg-ink: #0f172a;
+    /* Tipografía */
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    /* Neutros (60%) */
+    --color-page: #F8FAFC;
+    --color-surface: #FFFFFF;
+    --color-muted-bg: #F1F5F9;
+    --color-subtle: #E2E8F0;
+    --color-main: #051937;
+    --color-secondary-text: #475569;
+    --color-muted-text: #64748B;
+
+    /* Identidad (30%) */
+    --color-primary: #7F1D1D;
+    --color-primary-dark: #5C1414;
+    --color-primary-soft: #FDF2F2;
+    --color-secondary: #051937;
+    --color-secondary-dark: #030F21;
+
+    /* Acento (10%) */
+    --color-accent: #0F5C4E;
+    --color-accent-dark: #0B463B;
+    --color-accent-soft: #E6F4F1;
+
+    /* Semánticos */
+    --color-success: #0F5C4E;
+    --color-danger: #B91C1C;
+    --color-warning: #B45309;
+    --color-info: #1E40AF;
+}
+
+:root {
+    --hero-gradient: linear-gradient(
+        to right top,
+        #051937,
+        #2d1a42,
+        #501541,
+        #6e0f34,
+        #7f1d1d
+    );
+}
+
+@layer base {
+    body {
+        background-color: var(--color-page);
+        color: var(--color-main);
+        font-family: var(--font-sans);
+    }
+
+    h1, h2, h3, h4 {
+        font-family: var(--font-display);
+    }
 }
