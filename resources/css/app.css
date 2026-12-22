@@ -18,8 +18,8 @@
     --color-muted-text: #64748B;
 
     /* Identidad (30%) */
-    --color-primary: #7F1D1D;
-    --color-primary-dark: #5C1414;
+    --color-primary: #8C1515;
+    --color-primary-dark: #7A0000;
     --color-primary-soft: #FDF2F2;
     --color-secondary: #051937;
     --color-secondary-dark: #030F21;
@@ -43,7 +43,7 @@
         #2d1a42,
         #501541,
         #6e0f34,
-        #7f1d1d
+        #8c1515
     );
 }
 
