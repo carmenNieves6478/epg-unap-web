@@ -18,9 +18,9 @@
     --color-muted-text: #64748B;
 
     /* Identidad (30%) */
-    --color-primary: #8C1515;
-    --color-primary-dark: #7A0000;
-    --color-primary-soft: #FDF2F2;
+    --color-primary: #051937;
+    --color-primary-dark: #030F21;
+    --color-primary-soft: #EAF0F8;
     --color-secondary: #051937;
     --color-secondary-dark: #030F21;
 
@@ -28,7 +28,12 @@
     --color-accent: #0F5C4E;
     --color-accent-dark: #0B463B;
     --color-accent-soft: #E6F4F1;
-    --color-heading-underline: #FFC000;
+    --color-highlight: #FFC000;
+    --color-heading-underline: var(--color-highlight);
+
+    /* Uso excepcional institucional */
+    --color-institutional-maroon: #8C1515;
+    --color-institutional-maroon-dark: #7A0000;
 
     /* Semánticos */
     --color-success: #0F5C4E;
@@ -40,11 +45,10 @@
 :root {
     --hero-gradient: linear-gradient(
         to right top,
-        #051937,
-        #2d1a42,
-        #501541,
-        #6e0f34,
-        #8c1515
+        var(--color-secondary-dark),
+        var(--color-secondary),
+        var(--color-accent-dark),
+        var(--color-accent)
     );
 }
 

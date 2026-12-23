@@ -43,7 +43,7 @@ const legalLinks = [
 </script>
 
 <template>
-    <footer class="bg-primary-dark text-white">
+    <footer class="bg-accent-dark text-white">
         <div class="mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6 lg:pt-14">
             <div class="flex items-center gap-4 sm:gap-5">
                 <img
