@@ -5,7 +5,6 @@ return [
         'eyebrow' => 'Somos comunidad EPG',
         'title' => 'Noticias y eventos',
         'description' => 'Conoce las novedades, las actividades académicas y las oportunidades de formación de nuestra Escuela de Posgrado.',
-        'news_title' => 'Nuestras publicaciones',
         'news' => [
             [
                 'id' => 'stata',

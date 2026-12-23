@@ -55,8 +55,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
             </header>
 
             <div class="mt-10 min-w-0">
-                <div class="mb-5 flex min-h-11 items-center justify-between gap-4">
-                    <h3 id="latest-news-title" class="text-xl font-bold text-main">{{ content.news_title }}</h3>
+                <div v-show="hasControls" class="mb-5 flex justify-end">
                     <div v-show="hasControls" class="flex gap-2" role="group" aria-label="Recorrer noticias">
                         <button
                             v-for="control in [{ direction: -1, label: 'Noticias anteriores' }, { direction: 1, label: 'Más noticias' }]"
@@ -72,7 +71,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
                         </button>
                     </div>
                 </div>
-                <ul id="news-track" ref="track" class="news-track" aria-labelledby="latest-news-title" @scroll.passive="updateControls">
+                <ul id="news-track" ref="track" class="news-track" aria-labelledby="news-events-title" @scroll.passive="updateControls">
                     <li v-for="item in content.news" :key="item.id" class="min-w-0 snap-start">
                         <NewsCard :item="item" />
                     </li>
