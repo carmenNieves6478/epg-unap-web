@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { useViewportReveal } from './useViewportReveal';
+import { useViewportReveal } from '../../composables/useViewportReveal';
 
 defineProps({
     as: { type: String, default: 'div' },

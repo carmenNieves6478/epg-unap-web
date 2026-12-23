@@ -1,7 +1,7 @@
 <script setup>
-import AcademicOfferCard from '../AcademicOfferCard.vue';
-import AnimatedSectionHeading from '../AnimatedSectionHeading.vue';
-import ViewportReveal from '../ViewportReveal.vue';
+import AcademicOfferCard from '../UI/AcademicOfferCard.vue';
+import AnimatedSectionHeading from '../UI/AnimatedSectionHeading.vue';
+import ViewportReveal from '../UI/ViewportReveal.vue';
 
 defineProps({
     content: { type: Object, required: true },

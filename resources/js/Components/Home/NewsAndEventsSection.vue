@@ -1,8 +1,8 @@
 <script setup>
 import '../../../css/grain-texture.css';
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import AnimatedSectionHeading from '../AnimatedSectionHeading.vue';
-import NewsCard from '../NewsCard.vue';
+import AnimatedSectionHeading from '../UI/AnimatedSectionHeading.vue';
+import NewsCard from '../UI/NewsCard.vue';
 
 const props = defineProps({
     content: { type: Object, required: true },
@@ -158,7 +158,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
 .news-pagination-button:hover:not(:disabled),
 .news-pagination-button:active:not(:disabled),
 .news-pagination-button:focus-visible:not(:disabled) {
-    background: var(--color-secondary);
+    background: var(--color-primary);
     color: white;
 }
 

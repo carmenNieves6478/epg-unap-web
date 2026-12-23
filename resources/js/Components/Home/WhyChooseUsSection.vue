@@ -1,5 +1,5 @@
 <script setup>
-import AnimatedSectionHeading from '../AnimatedSectionHeading.vue';
+import AnimatedSectionHeading from '../UI/AnimatedSectionHeading.vue';
 import WhyChooseUsIllustration from './WhyChooseUsIllustration.vue';
 import InstitutionNumbers from './InstitutionNumbers.vue';
 
@@ -41,7 +41,7 @@ defineProps({
                         <WhyChooseUsIllustration :kind="reason.id" class="mx-auto h-40 w-full max-w-72 lg:h-44" />
                         <span
                             class="mx-auto mt-5 flex size-8 items-center justify-center rounded-full text-sm font-semibold text-white"
-                            :class="index % 2 === 0 ? 'bg-secondary' : 'bg-accent'"
+                            :class="index % 2 === 0 ? 'bg-primary' : 'bg-accent'"
                             aria-hidden="true"
                         >
                             {{ index + 1 }}

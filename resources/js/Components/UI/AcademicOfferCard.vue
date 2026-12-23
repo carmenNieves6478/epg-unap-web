@@ -62,7 +62,7 @@ defineProps({
     border: 1px solid var(--color-card-border);
     border-radius: var(--radius-card);
     padding: 20px 20px 32px;
-    background: var(--color-secondary);
+    background: var(--color-primary);
     color: white;
     text-decoration: none;
 }
@@ -70,7 +70,7 @@ defineProps({
 .academic-offer-card--accent { --card-accent: var(--color-accent); }
 .academic-offer-card--maroon { --card-accent: var(--color-institutional-maroon); }
 .academic-offer-card--blue { --card-accent: var(--color-info); }
-.academic-offer-card--secondary { --card-accent: var(--color-secondary); }
+.academic-offer-card--secondary { --card-accent: var(--color-primary); }
 .academic-offer-card--highlight { --card-accent: var(--color-highlight); }
 
 .academic-offer-card-image,
@@ -93,7 +93,7 @@ defineProps({
     inset: auto 0 0;
     height: 18px;
     background: var(--card-accent);
-    mask: url('../../images/academic-card-edge.svg') center / 100% 100% no-repeat;
+    mask: url('../../../images/academic-card-edge.svg') center / 100% 100% no-repeat;
 }
 
 .academic-offer-card-label {

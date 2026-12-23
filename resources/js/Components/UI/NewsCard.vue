@@ -21,7 +21,7 @@ defineProps({
                     target="_blank"
                     rel="noopener noreferrer"
                     :aria-label="`Ver afiche: ${item.title} (abre en otra pestaña)`"
-                    class="news-card-link inline-flex min-h-11 items-center justify-center gap-2 bg-secondary px-4 text-sm font-medium text-white transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+                    class="news-card-link inline-flex min-h-11 items-center justify-center gap-2 bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                 >
                     Ver más
                     <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
@@ -35,11 +35,11 @@ defineProps({
 .news-card {
     border: 1px solid var(--color-card-border);
     border-radius: var(--radius-card);
-    box-shadow: 6px 7px 0 var(--color-secondary);
+    box-shadow: 6px 7px 0 var(--color-primary);
 }
 
 .news-card-image {
-    border-bottom: 2px solid var(--color-secondary);
+    border-bottom: 2px solid var(--color-primary);
 }
 
 .news-card-link {

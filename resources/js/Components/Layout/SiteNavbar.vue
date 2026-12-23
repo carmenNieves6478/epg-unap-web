@@ -1,8 +1,10 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { Link, usePage } from '@inertiajs/vue3';
+import { usePaletteTheme } from '../../composables/usePaletteTheme';
 
 const page = usePage();
+const { palette, togglePalette } = usePaletteTheme();
 const navRoot = ref(null);
 const openDesktopMenu = ref(null);
 const pinnedDesktopMenu = ref(null);
@@ -161,6 +163,17 @@ function handleOutsideClick(event) {
     }
 }
 
+let navbarResizeObserver = null;
+
+function syncNavbarHeight() {
+    if (!isScrolled.value && !mobileOpen.value && navRoot.value) {
+        document.documentElement.style.setProperty(
+            '--site-navbar-height',
+            `${navRoot.value.offsetHeight}px`
+        );
+    }
+}
+
 function handleScroll() {
     isScrolled.value = window.scrollY > 24;
 }
@@ -169,11 +182,20 @@ onMounted(() => {
     document.addEventListener('pointerdown', handleOutsideClick);
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
+    syncNavbarHeight();
+    if (typeof ResizeObserver !== 'undefined' && navRoot.value) {
+        navbarResizeObserver = new ResizeObserver(() => syncNavbarHeight());
+        navbarResizeObserver.observe(navRoot.value);
+    } else {
+        window.addEventListener('resize', syncNavbarHeight, { passive: true });
+    }
 });
 onBeforeUnmount(() => {
     if (closeTimer) clearTimeout(closeTimer);
+    navbarResizeObserver?.disconnect();
     document.removeEventListener('pointerdown', handleOutsideClick);
     window.removeEventListener('scroll', handleScroll);
+    window.removeEventListener('resize', syncNavbarHeight);
 });
 </script>
 
@@ -226,20 +248,20 @@ onBeforeUnmount(() => {
                             v-show="openDesktopMenu === 'servicios'"
                             class="absolute left-0 top-full z-50 w-48 pt-1.5"
                         >
-                            <div class="rounded-xl rounded-tl-none border border-subtle bg-surface p-1.5 shadow-lg">
+                            <div class="rounded-xl rounded-tl-none border border-white/15 bg-primary-dark p-2 shadow-xl">
                                 <a
                                     v-for="item in serviceItems"
                                     :key="item.label"
                                     :href="item.href"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="group block px-3 py-2 text-[13px] font-medium text-secondary-text transition-colors hover:text-primary"
+                                    class="group block px-3 py-2 text-[13px] font-medium text-white/90 transition-colors hover:text-white"
                                     @click="closeAll"
                                 >
                                     <span class="relative inline-block py-0.5">
                                         {{ item.label }}
                                         <span
-                                            class="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-center scale-x-0 rounded-full bg-primary transition-transform duration-200 ease-out group-hover:scale-x-100"
+                                            class="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-center scale-x-0 rounded-full bg-white transition-transform duration-200 ease-out group-hover:scale-x-100"
                                         />
                                     </span>
                                 </a>
@@ -263,26 +285,43 @@ onBeforeUnmount(() => {
                     </Link>
                 </div>
 
-                <form class="relative flex items-center" @submit.prevent="submitSearch">
-                    <svg
-                        class="pointer-events-none absolute left-3.5 h-4 w-4 text-white/90"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        aria-hidden="true"
+                <div class="flex items-center gap-2.5">
+                    <form class="relative flex items-center" @submit.prevent="submitSearch">
+                        <svg
+                            class="pointer-events-none absolute left-3.5 h-4 w-4 text-white/90"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            aria-hidden="true"
+                        >
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="m21 21-4.35-4.35" stroke-linecap="round" />
+                        </svg>
+                        <input
+                            v-model="searchQuery"
+                            type="search"
+                            placeholder="¿En qué podemos ayudarte?"
+                            aria-label="Buscar en el sitio"
+                            class="w-64 rounded-full border border-white/20 bg-white/15 py-1.5 pl-10 pr-4 text-[13px] text-white placeholder:text-white/85 outline-none transition focus:border-white/50 focus:bg-white/20"
+                        />
+                    </form>
+
+                    <button
+                        type="button"
+                        class="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-2.5 py-1.5 text-xs font-medium text-white transition hover:bg-white/20"
+                        :title="palette === 'maroon' ? 'Cambiar a Azul Noche' : 'Cambiar a Granate'"
+                        :aria-label="palette === 'maroon' ? 'Cambiar paleta a Azul Noche' : 'Cambiar paleta a Granate'"
+                        @click="togglePalette"
                     >
-                        <circle cx="11" cy="11" r="7" />
-                        <path d="m21 21-4.35-4.35" stroke-linecap="round" />
-                    </svg>
-                    <input
-                        v-model="searchQuery"
-                        type="search"
-                        placeholder="¿En qué podemos ayudarte?"
-                        aria-label="Buscar en el sitio"
-                        class="w-64 rounded-full border border-white/20 bg-white/15 py-1.5 pl-10 pr-4 text-[13px] text-white placeholder:text-white/85 outline-none transition focus:border-white/50 focus:bg-white/20"
-                    />
-                </form>
+                        <span
+                            class="h-3 w-3 rounded-full border border-white/70"
+                            :style="{ backgroundColor: palette === 'maroon' ? '#051937' : '#8C1515' }"
+                            aria-hidden="true"
+                        />
+                        <span>{{ palette === 'maroon' ? 'Azul' : 'Granate' }}</span>
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -394,7 +433,7 @@ onBeforeUnmount(() => {
                             :class="item.key === 'idiomas' ? 'right-0' : 'left-0'"
                         >
                             <div
-                                class="rounded-xl border border-subtle bg-surface p-1.5 shadow-lg"
+                                class="rounded-xl border border-white/15 bg-primary p-2 shadow-xl"
                                 :class="item.key === 'idiomas' ? 'rounded-tr-none' : 'rounded-tl-none'"
                             >
                                 <template v-for="(sub, idx) in item.items" :key="sub.href || idx">
@@ -405,8 +444,8 @@ onBeforeUnmount(() => {
                                         class="group flex w-full items-center justify-between px-3 py-1.5 text-left text-sm transition-colors"
                                         :class="
                                             openDesktopSubgroup === sub.groupLabel
-                                                ? 'font-medium text-primary'
-                                                : 'text-secondary-text hover:text-primary'
+                                                ? 'font-semibold text-white'
+                                                : 'text-white/90 hover:text-white'
                                         "
                                         :aria-expanded="openDesktopSubgroup === sub.groupLabel"
                                         @click.stop="
@@ -419,7 +458,7 @@ onBeforeUnmount(() => {
                                         <span class="relative inline-block py-0.5">
                                             {{ sub.groupLabel }}
                                             <span
-                                                class="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-center rounded-full bg-primary transition-transform duration-200 ease-out"
+                                                class="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-center rounded-full bg-white transition-transform duration-200 ease-out"
                                                 :class="
                                                     openDesktopSubgroup === sub.groupLabel
                                                         ? 'scale-x-100'
@@ -428,9 +467,9 @@ onBeforeUnmount(() => {
                                             />
                                         </span>
                                         <svg
-                                            class="h-3.5 w-3.5 text-muted-text transition-transform duration-150 group-hover:text-primary"
+                                            class="h-3.5 w-3.5 text-white/75 transition-transform duration-150 group-hover:text-white"
                                             :class="{
-                                                'rotate-180 text-primary':
+                                                'rotate-180 text-white':
                                                     openDesktopSubgroup === sub.groupLabel,
                                             }"
                                             viewBox="0 0 20 20"
@@ -452,18 +491,18 @@ onBeforeUnmount(() => {
                                             v-for="child in sub.children"
                                             :key="child.href"
                                             :href="child.href"
-                                            class="group block py-1 pl-3 pr-3 text-xs transition-colors"
+                                            class="group block py-1 pl-3 pr-3 text-[13px] transition-colors"
                                             :class="
                                                 isUrlActive(child.href)
-                                                    ? 'font-medium text-primary'
-                                                    : 'text-secondary-text hover:text-primary'
+                                                    ? 'font-semibold text-white'
+                                                    : 'text-white/85 hover:text-white'
                                             "
                                             @click="closeAll"
                                         >
                                             <span class="relative inline-block py-0.5">
                                                 {{ child.label }}
                                                 <span
-                                                    class="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-center rounded-full bg-primary transition-transform duration-200 ease-out"
+                                                    class="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-center rounded-full bg-white transition-transform duration-200 ease-out"
                                                     :class="
                                                         isUrlActive(child.href)
                                                             ? 'scale-x-100'
@@ -481,15 +520,15 @@ onBeforeUnmount(() => {
                                         class="group block px-3 py-1.5 text-sm transition-colors"
                                         :class="
                                             isUrlActive(sub.href)
-                                                ? 'font-medium text-primary'
-                                                : 'text-secondary-text hover:text-primary'
+                                                ? 'font-semibold text-white'
+                                                : 'text-white/90 hover:text-white'
                                         "
                                         @click="closeAll"
                                     >
                                         <span class="relative inline-block py-0.5">
                                             {{ sub.label }}
                                             <span
-                                                class="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-center rounded-full bg-primary transition-transform duration-200 ease-out"
+                                                class="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-center rounded-full bg-white transition-transform duration-200 ease-out"
                                                 :class="
                                                     isUrlActive(sub.href)
                                                         ? 'scale-x-100'
@@ -505,8 +544,21 @@ onBeforeUnmount(() => {
                 </template>
             </nav>
 
-            <!-- Hamburguesa móvil/tablet (< xl) -->
-            <div class="flex shrink-0 items-center xl:hidden">
+            <!-- Paleta + Hamburguesa móvil/tablet (< xl) -->
+            <div class="flex shrink-0 items-center gap-2 xl:hidden">
+                <button
+                    type="button"
+                    class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/30 p-2 text-white transition hover:bg-primary-dark"
+                    :title="palette === 'maroon' ? 'Cambiar a Azul Noche' : 'Cambiar a Granate'"
+                    :aria-label="palette === 'maroon' ? 'Cambiar paleta a Azul Noche' : 'Cambiar paleta a Granate'"
+                    @click="togglePalette"
+                >
+                    <span
+                        class="h-4 w-4 rounded-full border-2 border-white/80"
+                        :style="{ backgroundColor: palette === 'maroon' ? '#051937' : '#8C1515' }"
+                        aria-hidden="true"
+                    />
+                </button>
                 <button
                     type="button"
                     class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/30 p-2 text-white transition hover:bg-primary-dark"
@@ -527,15 +579,26 @@ onBeforeUnmount(() => {
         <!-- MÓVIL / TABLET (< xl) -->
         <div
             v-show="mobileOpen"
-            class="max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-subtle bg-surface px-4 py-4 xl:hidden"
+            class="max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-white/15 bg-primary px-4 py-4 text-white xl:hidden"
         >
-            <form class="mb-3" @submit.prevent="submitSearch">
+            <form class="relative mb-3" @submit.prevent="submitSearch">
+                <svg
+                    class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/85"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                >
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m21 21-4.35-4.35" stroke-linecap="round" />
+                </svg>
                 <input
                     v-model="searchQuery"
                     type="search"
-                    placeholder="Buscar en la EPG..."
+                    placeholder="¿En qué podemos ayudarte?"
                     aria-label="Buscar en el sitio"
-                    class="min-h-[44px] w-full rounded-lg border border-subtle bg-page px-3.5 py-2.5 text-sm text-main outline-none focus:border-slate-400"
+                    class="min-h-[44px] w-full rounded-full border border-white/20 bg-white/15 py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-white/80 outline-none transition focus:border-white/50 focus:bg-white/20"
                 />
             </form>
 
@@ -545,18 +608,18 @@ onBeforeUnmount(() => {
                         v-if="!item.items"
                         :href="item.href"
                         :aria-current="isNavItemActive(item) ? 'page' : undefined"
-                        class="group flex min-h-[44px] items-center px-3 py-2 text-sm font-semibold transition-colors"
+                        class="group flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-semibold transition-colors hover:bg-white/10"
                         :class="
                             isNavItemActive(item)
-                                ? 'text-primary'
-                                : 'text-main hover:text-primary'
+                                ? 'text-white'
+                                : 'text-white/95 hover:text-white'
                         "
                         @click="closeAll"
                     >
                         <span class="relative inline-block py-0.5">
                             {{ item.label }}
                             <span
-                                class="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-center rounded-full bg-primary transition-transform duration-200 ease-out"
+                                class="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-center rounded-full bg-white transition-transform duration-200 ease-out"
                                 :class="
                                     isNavItemActive(item)
                                         ? 'scale-x-100'
@@ -569,11 +632,11 @@ onBeforeUnmount(() => {
                     <div v-else>
                         <button
                             type="button"
-                            class="flex min-h-[44px] w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors hover:bg-muted-bg"
+                            class="flex min-h-[44px] w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors hover:bg-white/10"
                             :class="
                                 isNavItemActive(item)
-                                    ? 'text-primary'
-                                    : 'text-main'
+                                    ? 'text-white'
+                                    : 'text-white/95'
                             "
                             :aria-current="isNavItemActive(item) ? 'page' : undefined"
                             :aria-expanded="openMobileAccordion === item.key"
@@ -583,12 +646,12 @@ onBeforeUnmount(() => {
                                 <span>{{ item.label }}</span>
                                 <span
                                     v-if="item.key === 'admision'"
-                                    class="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-primary"
+                                    class="rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white"
                                 >
                                     2027
                                 </span>
                             </span>
-                            <span class="text-sm font-medium text-muted-text">
+                            <span class="text-sm font-medium text-white/80">
                                 {{ openMobileAccordion === item.key ? '−' : '+' }}
                             </span>
                         </button>
@@ -600,7 +663,7 @@ onBeforeUnmount(() => {
                                 <div v-if="sub.children">
                                     <button
                                         type="button"
-                                        class="flex min-h-[44px] w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-secondary-text hover:bg-muted-bg"
+                                        class="flex min-h-[44px] w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-white/90 transition hover:bg-white/10 hover:text-white"
                                         :aria-expanded="openMobileSubgroup === sub.groupLabel"
                                         @click="
                                             openMobileSubgroup =
@@ -610,7 +673,7 @@ onBeforeUnmount(() => {
                                         "
                                     >
                                         <span>{{ sub.groupLabel }}</span>
-                                        <span class="text-xs text-muted-text">
+                                        <span class="text-xs text-white/75">
                                             {{ openMobileSubgroup === sub.groupLabel ? '−' : '+' }}
                                         </span>
                                     </button>
@@ -623,18 +686,18 @@ onBeforeUnmount(() => {
                                             :key="child.href"
                                             :href="child.href"
                                             :aria-current="isUrlActive(child.href) ? 'page' : undefined"
-                                            class="group flex min-h-[44px] items-center pl-3 pr-3 text-sm transition-colors"
+                                            class="group flex min-h-[44px] items-center rounded-lg pl-3 pr-3 text-sm transition-colors hover:bg-white/10"
                                             :class="
                                                 isUrlActive(child.href)
-                                                    ? 'font-medium text-primary'
-                                                    : 'text-secondary-text hover:text-primary'
+                                                    ? 'font-semibold text-white'
+                                                    : 'text-white/85 hover:text-white'
                                             "
                                             @click="closeAll"
                                         >
                                             <span class="relative inline-block py-0.5">
                                                 {{ child.label }}
                                                 <span
-                                                    class="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-center rounded-full bg-primary transition-transform duration-200 ease-out"
+                                                    class="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-center rounded-full bg-white transition-transform duration-200 ease-out"
                                                     :class="
                                                         isUrlActive(child.href)
                                                             ? 'scale-x-100'
@@ -649,18 +712,18 @@ onBeforeUnmount(() => {
                                     v-else
                                     :href="sub.href"
                                     :aria-current="isUrlActive(sub.href) ? 'page' : undefined"
-                                    class="group flex min-h-[44px] items-center px-3 py-2 text-sm transition-colors"
+                                    class="group flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm transition-colors hover:bg-white/10"
                                     :class="
                                         isUrlActive(sub.href)
-                                            ? 'font-medium text-primary'
-                                            : 'text-secondary-text hover:text-primary'
+                                            ? 'font-semibold text-white'
+                                            : 'text-white/90 hover:text-white'
                                     "
                                     @click="closeAll"
                                 >
                                     <span class="relative inline-block py-0.5">
                                         {{ sub.label }}
                                         <span
-                                            class="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-center rounded-full bg-primary transition-transform duration-200 ease-out"
+                                            class="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-center rounded-full bg-white transition-transform duration-200 ease-out"
                                             :class="
                                                 isUrlActive(sub.href)
                                                     ? 'scale-x-100'

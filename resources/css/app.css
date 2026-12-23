@@ -13,7 +13,7 @@
     --color-surface: #FFFFFF;
     --color-muted-bg: #F1F5F9;
     --color-subtle: #E2E8F0;
-    --color-card-border: color-mix(in srgb, var(--color-secondary) 24%, transparent);
+    --color-card-border: color-mix(in srgb, var(--color-primary) 24%, transparent);
     --radius-card: 12px;
     --color-main: #051937;
     --color-secondary-text: #475569;
@@ -52,6 +52,12 @@
         var(--color-accent-dark),
         var(--color-accent)
     );
+}
+
+:root[data-theme='maroon'] {
+    --color-primary: #8C1515;
+    --color-primary-dark: #7A0000;
+    --color-primary-soft: #FDF2F2;
 }
 
 @layer base {

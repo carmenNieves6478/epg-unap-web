@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { useViewportReveal } from './useViewportReveal';
+import { useViewportReveal } from '../../composables/useViewportReveal';
 
 defineProps({
     id: { type: String, required: true },
@@ -39,7 +39,7 @@ const { animationReady, revealed } = useViewportReveal(heading, 0.25);
     min-height: 7px;
     margin-top: 0.08em;
     background-color: var(--color-heading-underline);
-    mask: url('../../images/heading-brush-underline.svg') center / 100% 100% no-repeat;
+    mask: url('../../../images/heading-brush-underline.svg') center / 100% 100% no-repeat;
 }
 
 @media (prefers-reduced-motion: no-preference) {
