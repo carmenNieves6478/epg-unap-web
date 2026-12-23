@@ -30,6 +30,6 @@ defineProps({ kind: { type: String, required: true } });
 
 <style scoped>
 svg { color: var(--color-main); }
-.illustration-tint { fill: var(--color-primary-soft); }
+.illustration-tint { fill: var(--color-accent-soft); }
 .illustration-accent { fill: var(--color-accent-soft); stroke: var(--color-accent); }
 </style>

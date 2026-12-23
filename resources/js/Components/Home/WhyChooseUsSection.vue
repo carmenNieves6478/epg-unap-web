@@ -23,7 +23,7 @@ defineProps({
         <div class="bg-surface py-16 sm:py-20 lg:py-24">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <header class="max-w-3xl text-left">
-                    <p class="mb-4 text-sm font-semibold tracking-wide text-primary">
+                    <p class="mb-4 text-sm font-semibold tracking-wide text-accent">
                         {{ content.eyebrow }}
                     </p>
                     <AnimatedSectionHeading
@@ -39,7 +39,11 @@ defineProps({
                 <ol class="mt-12 grid gap-12 md:grid-cols-3 md:gap-8 lg:mt-16 lg:gap-12">
                     <li v-for="(reason, index) in content.reasons" :key="reason.id" class="text-center">
                         <WhyChooseUsIllustration :kind="reason.id" class="mx-auto h-40 w-full max-w-72 lg:h-44" />
-                        <span class="mx-auto mt-5 flex size-8 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white" aria-hidden="true">
+                        <span
+                            class="mx-auto mt-5 flex size-8 items-center justify-center rounded-full text-sm font-semibold text-white"
+                            :class="index % 2 === 0 ? 'bg-secondary' : 'bg-accent'"
+                            aria-hidden="true"
+                        >
                             {{ index + 1 }}
                         </span>
                         <h3 class="mx-auto mt-5 max-w-sm text-xl leading-7 font-bold text-main">
