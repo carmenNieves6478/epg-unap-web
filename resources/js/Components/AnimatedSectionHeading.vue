@@ -52,8 +52,8 @@ onBeforeUnmount(() => observer?.disconnect());
 
 .animated-section-heading-brush {
     display: block;
-    height: clamp(9px, 1.2vw, 14px);
-    margin-top: 0.35em;
+    height: clamp(5px, 0.65vw, 8px);
+    margin-top: 0.25em;
     background-color: var(--color-primary);
     mask: url('../../images/heading-brush-underline.svg') center / 100% 100% no-repeat;
 }
