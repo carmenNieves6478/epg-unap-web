@@ -1,4 +1,5 @@
 <script setup>
+import '../../../css/grain-texture.css';
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import AnimatedSectionHeading from '../AnimatedSectionHeading.vue';
 import NewsCard from '../NewsCard.vue';
@@ -49,7 +50,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
 </script>
 
 <template>
-    <section id="noticias-y-eventos" class="news-section py-16 sm:py-20 lg:py-24" aria-labelledby="news-events-title">
+    <section id="noticias-y-eventos" class="news-section grain-texture py-16 sm:py-20 lg:py-24" aria-labelledby="news-events-title">
         <div class="news-layout mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
             <header class="news-introduction">
                 <p class="mb-4 text-sm font-semibold tracking-wide text-white/80">{{ content.eyebrow }}</p>
@@ -87,21 +88,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
 
 <style scoped>
 .news-section {
-    position: relative;
-    isolation: isolate;
     background-color: var(--color-accent);
-}
-
-.news-section::before {
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-    content: '';
-    pointer-events: none;
-    opacity: 0.65;
-    background-image: url('../../../images/news-grain-texture.png');
-    background-size: 477px 216px;
-    mix-blend-mode: luminosity;
 }
 
 .news-layout {

@@ -1,4 +1,5 @@
 <script setup>
+import '../../../css/grain-texture.css';
 import { ref } from 'vue';
 import { useViewportReveal } from '../useViewportReveal';
 
@@ -12,7 +13,7 @@ const { animationReady, revealed } = useViewportReveal(band);
 </script>
 
 <template>
-    <div ref="band" class="institution-numbers" :class="{ 'is-ready': animationReady, 'is-revealed': revealed }" aria-labelledby="institution-numbers-title">
+    <div ref="band" class="institution-numbers grain-texture" :class="{ 'is-ready': animationReady, 'is-revealed': revealed }" aria-labelledby="institution-numbers-title">
         <svg class="numbers-pattern" width="88" height="240" aria-hidden="true">
             <defs>
                 <pattern id="institution-cubes" width="88" height="102" patternUnits="userSpaceOnUse">
