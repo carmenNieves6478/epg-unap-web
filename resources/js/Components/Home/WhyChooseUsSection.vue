@@ -22,16 +22,16 @@ defineProps({
     <section aria-labelledby="why-choose-us-title">
         <div class="bg-surface py-16 sm:py-20 lg:py-24">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <header class="mx-auto max-w-3xl text-center">
+                <header class="max-w-3xl text-left">
                     <p class="mb-4 text-sm font-semibold tracking-wide text-primary">
                         {{ content.eyebrow }}
                     </p>
                     <AnimatedSectionHeading
                         id="why-choose-us-title"
                         :title="content.title"
-                        class="mx-auto max-w-2xl text-3xl leading-tight font-extrabold text-main sm:text-4xl"
+                        class="text-3xl leading-tight font-extrabold text-main sm:text-4xl"
                     />
-                    <p class="mx-auto mt-5 max-w-2xl text-base leading-7 text-secondary-text">
+                    <p class="mt-5 text-base leading-7 text-secondary-text">
                         {{ content.description }}
                     </p>
                 </header>

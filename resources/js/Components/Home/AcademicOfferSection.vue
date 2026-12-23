@@ -1,5 +1,6 @@
 <script setup>
 import AcademicOfferCard from '../AcademicOfferCard.vue';
+import AnimatedSectionHeading from '../AnimatedSectionHeading.vue';
 
 defineProps({
     content: { type: Object, required: true },
@@ -9,11 +10,13 @@ defineProps({
 <template>
     <section id="oferta-academica" class="bg-page py-16 sm:py-20 lg:py-24" aria-labelledby="academic-offer-title">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <header class="max-w-3xl">
+            <header class="max-w-3xl text-left">
                 <p class="mb-4 text-sm font-semibold tracking-wide text-primary">{{ content.eyebrow }}</p>
-                <h2 id="academic-offer-title" class="text-3xl leading-tight font-extrabold text-main sm:text-4xl">
-                    {{ content.title }}
-                </h2>
+                <AnimatedSectionHeading
+                    id="academic-offer-title"
+                    :title="content.title"
+                    class="text-3xl leading-tight font-extrabold text-main sm:text-4xl"
+                />
                 <p class="mt-5 text-base leading-7 text-secondary-text">{{ content.description }}</p>
             </header>
 
