@@ -24,38 +24,44 @@ const { animationReady, revealed } = useViewportReveal(heading, 0.25);
 </template>
 
 <style scoped>
+.animated-section-heading {
+    width: fit-content;
+    max-width: 100%;
+}
+
 .animated-section-heading-text {
     display: block;
 }
 
 .animated-section-heading-brush {
     display: block;
-    height: clamp(5px, 0.65vw, 8px);
-    margin-top: 0.25em;
-    background-color: var(--color-primary);
+    height: 0.14em;
+    min-height: 5px;
+    margin-top: 0.08em;
+    background-color: var(--color-highlight);
     mask: url('../../images/heading-brush-underline.svg') center / 100% 100% no-repeat;
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .is-ready .animated-section-heading-text {
         opacity: 0;
-        transform: translateX(-24px);
-        transition: opacity 650ms ease-out, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+        transform: translateY(8px);
+        transition: opacity 250ms ease-out, transform 350ms ease-out;
     }
 
     .is-ready .animated-section-heading-brush {
         clip-path: inset(0 100% 0 0);
-        transition: clip-path 950ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition: clip-path 1200ms linear;
     }
 
     .is-revealed .animated-section-heading-text {
         opacity: 1;
-        transform: translateX(0);
+        transform: translateY(0);
     }
 
     .is-revealed .animated-section-heading-brush {
         clip-path: inset(0);
-        transition-delay: 200ms;
+        transition-delay: 150ms;
     }
 }
 </style>
