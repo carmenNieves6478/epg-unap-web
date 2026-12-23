@@ -6,11 +6,6 @@ return [
         'title' => 'Noticias y eventos',
         'description' => 'Conoce las novedades, las actividades académicas y las oportunidades de formación de nuestra Escuela de Posgrado.',
         'news_title' => 'Nuestras publicaciones',
-        'agenda_title' => 'Próximos eventos',
-        'agenda_description' => 'Encuentros y actividades para seguir aprendiendo juntos.',
-        'agenda_empty_title' => 'Una nueva agenda está por llegar',
-        'agenda_empty_description' => 'Aquí encontrarás las fechas y los detalles de nuestros próximos encuentros.',
-        'events' => [],
         'news' => [
             [
                 'id' => 'stata',
