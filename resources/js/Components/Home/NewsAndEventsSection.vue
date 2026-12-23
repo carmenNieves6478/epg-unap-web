@@ -111,6 +111,19 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
     gap: 2.5rem;
 }
 
+.news-section::after {
+    position: absolute;
+    z-index: 2;
+    inset-inline: 0;
+    top: -1px;
+    height: 24px;
+    content: '';
+    pointer-events: none;
+    background: var(--color-page);
+    mask: url('../../../images/catalog-paper-edge.svg') center / 100% 100% no-repeat;
+    transform: rotate(180deg);
+}
+
 .news-introduction {
     align-self: center;
     max-width: 34rem;
