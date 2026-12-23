@@ -1,6 +1,46 @@
 <?php
 
 return [
+    'news_and_events' => [
+        'eyebrow' => 'Somos comunidad EPG',
+        'title' => 'Noticias y eventos',
+        'description' => 'Conoce las novedades, las actividades académicas y las oportunidades de formación de nuestra Escuela de Posgrado.',
+        'news_title' => 'Nuestras publicaciones',
+        'agenda_title' => 'Próximos eventos',
+        'agenda_description' => 'Encuentros y actividades para seguir aprendiendo juntos.',
+        'agenda_empty_title' => 'Una nueva agenda está por llegar',
+        'agenda_empty_description' => 'Aquí encontrarás las fechas y los detalles de nuestros próximos encuentros.',
+        'events' => [],
+        'news' => [
+            [
+                'id' => 'stata',
+                'title' => 'Programación en Stata para la investigación científica',
+                'category' => 'Educación Continua',
+                'excerpt' => 'Curso de especialización en análisis de datos e inteligencia artificial, con certificación digital.',
+                'image' => '/images/news/especializacion-stata.webp',
+                'image_alt' => 'Afiche del curso de especialización Programación en Stata de la Escuela de Posgrado.',
+                'detail' => 'Publicación 2026 · 8 sesiones virtuales',
+            ],
+            [
+                'id' => 'engineering-masters',
+                'title' => 'Nuevas maestrías en tecnología e ingeniería',
+                'category' => 'Oferta académica',
+                'excerpt' => 'Ingeniería de Sistemas, Ciencia de Datos y Gerencia de Tecnologías de la Información y Transformación Digital.',
+                'image' => '/images/news/maestrias-ingenieria.webp',
+                'image_alt' => 'Afiche de admisión 2026 de la Unidad de Posgrado de Ingeniería Mecánica Eléctrica, Electrónica y Sistemas.',
+                'detail' => 'Publicación de admisión 2026',
+            ],
+            [
+                'id' => 'agricultural-sciences',
+                'title' => 'Formación de posgrado en Ciencias Agrarias',
+                'category' => 'Oferta académica',
+                'excerpt' => 'Conoce la oferta de doctorados y maestrías de la Unidad de Posgrado de la Facultad de Ciencias Agrarias.',
+                'image' => '/images/news/posgrado-ciencias-agrarias.webp',
+                'image_alt' => 'Afiche de admisión 2026 de la Unidad de Posgrado de la Facultad de Ciencias Agrarias.',
+                'detail' => 'Publicación de admisión 2026',
+            ],
+        ],
+    ],
     'academic_offer' => [
         'eyebrow' => 'Encuentra tu siguiente paso',
         'title' => 'Una formación para cada meta',

@@ -3,11 +3,13 @@ import { Head } from '@inertiajs/vue3';
 import PublicLayout from '../Layouts/PublicLayout.vue';
 import WhyChooseUsSection from '../Components/Home/WhyChooseUsSection.vue';
 import AcademicOfferSection from '../Components/Home/AcademicOfferSection.vue';
+import NewsAndEventsSection from '../Components/Home/NewsAndEventsSection.vue';
 
 defineProps({
     institution: Object,
     whyChooseUs: { type: Object, required: true },
     academicOffer: { type: Object, required: true },
+    newsAndEvents: { type: Object, required: true },
 });
 </script>
 
@@ -29,5 +31,6 @@ defineProps({
         </section>
         <WhyChooseUsSection :content="whyChooseUs" />
         <AcademicOfferSection :content="academicOffer" />
+        <NewsAndEventsSection :content="newsAndEvents" />
     </PublicLayout>
 </template>

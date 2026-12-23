@@ -17,6 +17,7 @@ class HomeController extends Controller
             ],
             'whyChooseUs' => config('home.why_choose_us'),
             'academicOffer' => config('home.academic_offer'),
+            'newsAndEvents' => config('home.news_and_events'),
         ]);
     }
 }
