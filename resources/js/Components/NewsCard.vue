@@ -39,7 +39,7 @@ defineProps({
 }
 
 .news-card-image {
-    border-bottom: 2px solid color-mix(in srgb, var(--color-secondary) 65%, transparent);
+    border-bottom: 2px solid var(--color-secondary);
 }
 
 .news-card-link {
