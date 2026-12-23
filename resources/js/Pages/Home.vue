@@ -2,10 +2,12 @@
 import { Head } from '@inertiajs/vue3';
 import PublicLayout from '../Layouts/PublicLayout.vue';
 import WhyChooseUsSection from '../Components/Home/WhyChooseUsSection.vue';
+import AcademicOfferSection from '../Components/Home/AcademicOfferSection.vue';
 
 defineProps({
     institution: Object,
     whyChooseUs: { type: Object, required: true },
+    academicOffer: { type: Object, required: true },
 });
 </script>
 
@@ -26,5 +28,6 @@ defineProps({
             </div>
         </section>
         <WhyChooseUsSection :content="whyChooseUs" />
+        <AcademicOfferSection :content="academicOffer" />
     </PublicLayout>
 </template>

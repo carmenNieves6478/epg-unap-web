@@ -1,0 +1,27 @@
+<script setup>
+import AcademicOfferCard from '../AcademicOfferCard.vue';
+
+defineProps({
+    content: { type: Object, required: true },
+});
+</script>
+
+<template>
+    <section id="oferta-academica" class="bg-page py-16 sm:py-20 lg:py-24" aria-labelledby="academic-offer-title">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <header class="max-w-3xl">
+                <p class="mb-4 text-sm font-semibold tracking-wide text-primary">{{ content.eyebrow }}</p>
+                <h2 id="academic-offer-title" class="text-3xl leading-tight font-extrabold text-main sm:text-4xl">
+                    {{ content.title }}
+                </h2>
+                <p class="mt-5 text-base leading-7 text-secondary-text">{{ content.description }}</p>
+            </header>
+
+            <ul class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <li v-for="category in content.categories" :key="category.id" class="flex min-w-0">
+                    <AcademicOfferCard :offer="category" class="w-full" />
+                </li>
+            </ul>
+        </div>
+    </section>
+</template>

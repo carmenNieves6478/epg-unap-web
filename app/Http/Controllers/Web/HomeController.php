@@ -16,6 +16,7 @@ class HomeController extends Controller
                 'university' => 'Universidad Nacional del Altiplano - Puno',
             ],
             'whyChooseUs' => config('home.why_choose_us'),
+            'academicOffer' => config('home.academic_offer'),
         ]);
     }
 }
