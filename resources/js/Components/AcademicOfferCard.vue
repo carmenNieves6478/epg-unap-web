@@ -67,6 +67,8 @@ defineProps({
 }
 
 .academic-offer-card--accent { --card-accent: var(--color-accent); }
+.academic-offer-card--maroon { --card-accent: var(--color-institutional-maroon); }
+.academic-offer-card--blue { --card-accent: var(--color-info); }
 .academic-offer-card--secondary { --card-accent: var(--color-secondary); }
 .academic-offer-card--highlight { --card-accent: var(--color-highlight); }
 
@@ -130,6 +132,18 @@ defineProps({
 .has-link:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 5px; }
 
 @media (prefers-reduced-motion: no-preference) {
+    .academic-offer-card {
+        transition: transform 300ms ease, box-shadow 300ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .academic-offer-card:hover {
+            z-index: 1;
+            transform: translateY(-4px) scale(1.025);
+            box-shadow: 0 18px 32px rgb(5 25 55 / 20%);
+        }
+    }
+
     .has-link .academic-offer-card-image { transition: transform 450ms ease; }
     .has-link:hover .academic-offer-card-image,
     .has-link:focus-visible .academic-offer-card-image { transform: scale(1.04); }

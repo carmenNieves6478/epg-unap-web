@@ -47,7 +47,7 @@ return [
                 'description' => 'Profundiza tus conocimientos y desarrolla nuevas perspectivas en tu especialidad.',
                 'image' => '/images/academic-offer/maestrias.webp',
                 'image_position' => 'center',
-                'tone' => 'primary',
+                'tone' => 'maroon',
                 'href' => null,
             ],
             [
@@ -67,7 +67,7 @@ return [
                 'description' => 'Actualiza tus competencias y fortalece tu desarrollo profesional con nuevas herramientas.',
                 'image' => '/images/academic-offer/educacion-continua.webp',
                 'image_position' => '50% 40%',
-                'tone' => 'secondary',
+                'tone' => 'blue',
                 'href' => null,
             ],
             [

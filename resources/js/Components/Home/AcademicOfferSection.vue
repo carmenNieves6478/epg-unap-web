@@ -1,6 +1,7 @@
 <script setup>
 import AcademicOfferCard from '../AcademicOfferCard.vue';
 import AnimatedSectionHeading from '../AnimatedSectionHeading.vue';
+import ViewportReveal from '../ViewportReveal.vue';
 
 defineProps({
     content: { type: Object, required: true },
@@ -21,9 +22,9 @@ defineProps({
             </header>
 
             <ul class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                <li v-for="category in content.categories" :key="category.id" class="flex min-w-0">
+                <ViewportReveal v-for="(category, index) in content.categories" :key="category.id" as="li" :delay="index * 140" class="flex min-w-0">
                     <AcademicOfferCard :offer="category" class="w-full" />
-                </li>
+                </ViewportReveal>
             </ul>
         </div>
     </section>
