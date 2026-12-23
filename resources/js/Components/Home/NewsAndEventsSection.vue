@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import AnimatedSectionHeading from '../AnimatedSectionHeading.vue';
 import NewsCard from '../NewsCard.vue';
 
@@ -7,10 +7,13 @@ const props = defineProps({
     content: { type: Object, required: true },
 });
 
+const controls = [
+    { direction: -1, label: 'Noticias anteriores' },
+    { direction: 1, label: 'Más noticias' },
+];
 const track = ref(null);
 const canGoBack = ref(false);
 const canGoForward = ref(false);
-const hasControls = computed(() => canGoBack.value || canGoForward.value);
 let resizeObserver;
 
 function updateControls() {
@@ -46,54 +49,123 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
 </script>
 
 <template>
-    <section id="noticias-y-eventos" class="bg-muted-bg/60 py-16 sm:py-20 lg:py-24" aria-labelledby="news-events-title">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <header class="max-w-3xl">
-                <p class="mb-4 text-sm font-semibold tracking-wide text-primary">{{ content.eyebrow }}</p>
-                <AnimatedSectionHeading id="news-events-title" :title="content.title" class="text-3xl leading-tight font-extrabold text-main sm:text-4xl" />
-                <p class="mt-5 text-base leading-7 text-secondary-text">{{ content.description }}</p>
+    <section id="noticias-y-eventos" class="news-section py-16 sm:py-20 lg:py-24" aria-labelledby="news-events-title">
+        <div class="news-layout mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+            <header class="news-introduction">
+                <p class="mb-4 text-sm font-semibold tracking-wide text-white/80">{{ content.eyebrow }}</p>
+                <AnimatedSectionHeading id="news-events-title" :title="content.title" class="text-3xl leading-tight font-extrabold text-white sm:text-4xl lg:text-5xl" />
+                <p class="mt-6 text-base leading-7 text-white/90">{{ content.description }}</p>
             </header>
 
-            <div class="mt-10 min-w-0">
-                <div v-show="hasControls" class="mb-5 flex justify-end">
-                    <div v-show="hasControls" class="flex gap-2" role="group" aria-label="Recorrer noticias">
-                        <button
-                            v-for="control in [{ direction: -1, label: 'Noticias anteriores' }, { direction: 1, label: 'Más noticias' }]"
-                            :key="control.direction"
-                            type="button"
-                            :aria-label="control.label"
-                            aria-controls="news-track"
-                            :disabled="control.direction < 0 ? !canGoBack : !canGoForward"
-                            class="flex size-11 items-center justify-center rounded-full bg-accent text-white transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:cursor-default disabled:bg-subtle disabled:text-muted-text"
-                            @click="moveNews(control.direction)"
-                        >
-                            <svg class="size-5" :class="{ 'rotate-180': control.direction < 0 }" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
-                        </button>
-                    </div>
-                </div>
+            <div class="min-w-0">
                 <ul id="news-track" ref="track" class="news-track" aria-labelledby="news-events-title" @scroll.passive="updateControls">
                     <li v-for="item in content.news" :key="item.id" class="min-w-0 snap-start">
                         <NewsCard :item="item" />
                     </li>
                 </ul>
                 <p v-if="!content.news.length" class="rounded-3xl bg-surface p-6 text-sm text-secondary-text">Pronto compartiremos nuevas publicaciones de nuestra comunidad.</p>
+                <div v-if="content.news.length > 1" class="mt-7 flex justify-center">
+                    <div class="news-pagination" role="group" aria-label="Recorrer noticias">
+                        <button
+                            v-for="control in controls"
+                            :key="control.direction"
+                            type="button"
+                            :aria-label="control.label"
+                            aria-controls="news-track"
+                            :disabled="control.direction < 0 ? !canGoBack : !canGoForward"
+                            class="news-pagination-button"
+                            @click="moveNews(control.direction)"
+                        >
+                            <svg class="size-5" :class="{ 'rotate-180': control.direction < 0 }" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 </template>
 
 <style scoped>
+.news-section {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--color-accent);
+}
+
+.news-section::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: '';
+    pointer-events: none;
+    opacity: 0.45;
+    background-image: url('../../../images/grain-texture.svg');
+    background-size: 180px 180px;
+    mix-blend-mode: soft-light;
+}
+
+.news-layout {
+    display: grid;
+    gap: 2.5rem;
+}
+
+.news-introduction {
+    align-self: center;
+    max-width: 34rem;
+}
+
 .news-track {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: 100%;
+    grid-auto-columns: calc(100% - 1rem);
     gap: 1.5rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-subtle) transparent;
-    padding: 2px 2px 1rem;
+    scrollbar-width: none;
+    padding: 2px 12px 14px 2px;
+}
+
+.news-track::-webkit-scrollbar {
+    display: none;
+}
+
+.news-pagination {
+    display: flex;
+    overflow: hidden;
+    border: 1px solid var(--color-subtle);
+    border-radius: 999px;
+    background: var(--color-surface);
+    box-shadow: 0 2px 4px rgb(5 25 55 / 12%);
+}
+
+.news-pagination-button {
+    display: grid;
+    width: 4rem;
+    min-height: 3rem;
+    place-items: center;
+    color: var(--color-main);
+    cursor: pointer;
+}
+
+.news-pagination-button + .news-pagination-button {
+    border-left: 1px solid var(--color-subtle);
+}
+
+.news-pagination-button:hover:not(:disabled) {
+    background: var(--color-accent-soft);
+}
+
+.news-pagination-button:focus-visible {
+    outline: 2px solid var(--color-main);
+    outline-offset: -5px;
+    border-radius: 999px;
+}
+
+.news-pagination-button:disabled {
+    color: var(--color-muted-text);
+    opacity: 0.45;
+    cursor: default;
 }
 
 @media (min-width: 640px) {
@@ -103,8 +175,9 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
 }
 
 @media (min-width: 1024px) {
-    .news-track {
-        grid-auto-columns: calc((100% - 3rem) / 3);
+    .news-layout {
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 2fr);
+        gap: 3.5rem;
     }
 }
 </style>

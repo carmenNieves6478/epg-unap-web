@@ -7,33 +7,35 @@ defineProps({
 </script>
 
 <template>
-    <article class="flex h-full flex-col overflow-hidden rounded-3xl bg-surface shadow-sm" data-ui="news-card">
-        <div class="relative aspect-[16/11] overflow-hidden bg-muted-bg">
+    <article class="news-card flex h-full flex-col overflow-hidden rounded-3xl bg-surface" data-ui="news-card">
+        <div class="news-card-image relative aspect-[16/10] overflow-hidden bg-surface">
             <img :src="item.image" :alt="item.image_alt" loading="lazy" width="960" height="660" class="h-full w-full object-contain" />
         </div>
         <div class="flex flex-1 flex-col p-6">
             <p class="text-xs font-semibold tracking-wide text-accent">{{ item.category }}</p>
-            <h3 class="mt-3 text-xl leading-snug font-bold text-main">{{ item.title }}</h3>
-            <p class="mt-3 text-sm leading-6 text-secondary-text">{{ item.excerpt }}</p>
-            <div class="mt-auto pt-6">
-                <p class="mb-4 flex items-center gap-2 text-xs text-muted-text">
-                    <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                        <rect x="4" y="3" width="16" height="18" rx="3" />
-                        <path d="M8 8h8M8 12h8M8 16h5" />
-                    </svg>
-                    {{ item.detail }}
-                </p>
+            <h3 class="mt-3 text-xl leading-snug font-medium text-main">{{ item.title }}</h3>
+            <div class="mt-auto flex justify-end pt-6">
                 <a
                     :href="item.image"
                     target="_blank"
                     rel="noopener noreferrer"
                     :aria-label="`Ver afiche: ${item.title} (abre en otra pestaña)`"
-                    class="inline-flex min-h-11 items-center gap-3 rounded-full bg-primary-soft px-5 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                    class="inline-flex size-12 items-center justify-center rounded-full bg-secondary text-white transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
                 >
-                    Ver afiche
-                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                    <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
                 </a>
             </div>
         </div>
     </article>
 </template>
+
+<style scoped>
+.news-card {
+    border: 1px solid var(--color-secondary);
+    box-shadow: 7px 9px 0 var(--color-secondary);
+}
+
+.news-card-image {
+    border-bottom: 1px solid var(--color-secondary);
+}
+</style>
