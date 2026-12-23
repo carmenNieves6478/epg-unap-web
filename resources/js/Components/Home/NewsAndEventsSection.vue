@@ -94,17 +94,19 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
 
 .news-section::before {
     position: absolute;
-    z-index: -1;
+    z-index: 0;
     inset: 0;
     content: '';
     pointer-events: none;
-    opacity: 0.45;
-    background-image: url('../../../images/grain-texture.svg');
-    background-size: 180px 180px;
-    mix-blend-mode: soft-light;
+    opacity: 0.65;
+    background-image: url('../../../images/news-grain-texture.png');
+    background-size: 477px 216px;
+    mix-blend-mode: luminosity;
 }
 
 .news-layout {
+    position: relative;
+    z-index: 1;
     display: grid;
     gap: 2.5rem;
 }
