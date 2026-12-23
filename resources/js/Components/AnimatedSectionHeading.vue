@@ -1,5 +1,6 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { ref } from 'vue';
+import { useViewportReveal } from './useViewportReveal';
 
 defineProps({
     id: { type: String, required: true },
@@ -7,30 +8,7 @@ defineProps({
 });
 
 const heading = ref(null);
-const animationReady = ref(false);
-const revealed = ref(false);
-let observer;
-
-onMounted(() => {
-    if (
-        !('IntersectionObserver' in window) ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-        return;
-    }
-
-    observer = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) {
-            revealed.value = true;
-            observer.disconnect();
-        }
-    }, { threshold: 0.25 });
-
-    animationReady.value = true;
-    observer.observe(heading.value);
-});
-
-onBeforeUnmount(() => observer?.disconnect());
+const { animationReady, revealed } = useViewportReveal(heading, 0.25);
 </script>
 
 <template>
@@ -67,7 +45,7 @@ onBeforeUnmount(() => observer?.disconnect());
 
     .is-ready .animated-section-heading-brush {
         clip-path: inset(0 100% 0 0);
-        transition: clip-path 950ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+        transition: clip-path 950ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .is-revealed .animated-section-heading-text {
@@ -77,6 +55,7 @@ onBeforeUnmount(() => observer?.disconnect());
 
     .is-revealed .animated-section-heading-brush {
         clip-path: inset(0);
+        transition-delay: 200ms;
     }
 }
 </style>

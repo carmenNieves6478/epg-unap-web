@@ -25,10 +25,10 @@ return [
         'numbers_title' => 'Nuestros números hablan',
         'numbers_description' => 'Una trayectoria que seguimos construyendo juntos.',
         'statistics' => [
-            ['id' => 'experience', 'value' => '44', 'label' => 'Años de trayectoria'],
-            ['id' => 'graduates', 'value' => '25 000', 'label' => 'Egresados'],
-            ['id' => 'programs', 'value' => '35', 'label' => 'Programas'],
-            ['id' => 'teachers', 'value' => '800', 'label' => 'Docentes'],
+            ['id' => 'experience', 'value' => '+44', 'label' => 'Años de experiencia'],
+            ['id' => 'graduates', 'value' => '+25 000', 'label' => 'Egresados'],
+            ['id' => 'programs', 'value' => '35+', 'label' => 'Programas activos'],
+            ['id' => 'teachers', 'value' => '+800', 'label' => 'Docentes'],
         ],
     ],
 ];

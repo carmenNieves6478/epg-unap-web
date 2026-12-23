@@ -1,5 +1,7 @@
 <script setup>
 import AnimatedSectionHeading from '../AnimatedSectionHeading.vue';
+import WhyChooseUsIllustration from './WhyChooseUsIllustration.vue';
+import InstitutionNumbers from './InstitutionNumbers.vue';
 
 /**
  * @typedef {{ id: string, title: string, description: string }} Reason
@@ -17,52 +19,40 @@ defineProps({
 </script>
 
 <template>
-    <section class="bg-page py-16 sm:py-20 lg:py-24" aria-labelledby="why-choose-us-title">
-        <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
-            <div>
-                <p class="mb-4 text-sm font-semibold tracking-wide text-primary">
-                    {{ content.eyebrow }}
-                </p>
-                <AnimatedSectionHeading
-                    id="why-choose-us-title"
-                    :title="content.title"
-                    class="max-w-xl text-3xl leading-tight font-extrabold text-main sm:text-4xl"
-                />
-                <p class="mt-5 max-w-xl text-base leading-7 text-secondary-text">
-                    {{ content.description }}
-                </p>
+    <section aria-labelledby="why-choose-us-title">
+        <div class="bg-surface py-16 sm:py-20 lg:py-24">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <header class="mx-auto max-w-3xl text-center">
+                    <p class="mb-4 text-sm font-semibold tracking-wide text-primary">
+                        {{ content.eyebrow }}
+                    </p>
+                    <AnimatedSectionHeading
+                        id="why-choose-us-title"
+                        :title="content.title"
+                        class="mx-auto max-w-2xl text-3xl leading-tight font-extrabold text-main sm:text-4xl"
+                    />
+                    <p class="mx-auto mt-5 max-w-2xl text-base leading-7 text-secondary-text">
+                        {{ content.description }}
+                    </p>
+                </header>
 
-                <ul class="mt-8 space-y-6">
-                    <li v-for="reason in content.reasons" :key="reason.id" class="flex gap-4">
-                        <span class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent" aria-hidden="true">
-                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="m6 12 4 4 8-8" />
-                            </svg>
+                <ol class="mt-12 grid gap-12 md:grid-cols-3 md:gap-8 lg:mt-16 lg:gap-12">
+                    <li v-for="(reason, index) in content.reasons" :key="reason.id" class="text-center">
+                        <WhyChooseUsIllustration :kind="reason.id" class="mx-auto h-40 w-full max-w-72 lg:h-44" />
+                        <span class="mx-auto mt-5 flex size-8 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white" aria-hidden="true">
+                            {{ index + 1 }}
                         </span>
-                        <div>
-                            <h3 class="text-base leading-6 font-bold text-main">{{ reason.title }}</h3>
-                            <p class="mt-1 text-sm leading-6 text-secondary-text">{{ reason.description }}</p>
-                        </div>
+                        <h3 class="mx-auto mt-5 max-w-sm text-xl leading-7 font-bold text-main">
+                            {{ reason.title }}
+                        </h3>
+                        <p class="mx-auto mt-3 max-w-sm text-sm leading-7 text-secondary-text">
+                            {{ reason.description }}
+                        </p>
                     </li>
-                </ul>
-            </div>
-
-            <div class="rounded-3xl bg-secondary p-6 text-white sm:p-10" aria-labelledby="institution-numbers-title">
-                <span class="mb-6 block h-1 w-12 rounded-full bg-highlight" aria-hidden="true" />
-                <h3 id="institution-numbers-title" class="text-2xl leading-tight font-bold sm:text-3xl">
-                    {{ content.numbers_title }}
-                </h3>
-                <p class="mt-3 max-w-sm text-sm leading-6 text-white/80">{{ content.numbers_description }}</p>
-
-                <dl class="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-8 sm:gap-y-10">
-                    <div v-for="statistic in content.statistics" :key="statistic.id" class="flex min-w-0 flex-col border-t border-white/20 pt-5">
-                        <dt class="mt-2 text-sm leading-6 text-white/80">{{ statistic.label }}</dt>
-                        <dd class="order-first m-0 font-display text-3xl leading-none font-extrabold tracking-tight tabular-nums text-white sm:text-4xl lg:text-5xl">
-                            {{ statistic.value }}
-                        </dd>
-                    </div>
-                </dl>
+                </ol>
             </div>
         </div>
+
+        <InstitutionNumbers :title="content.numbers_title" :statistics="content.statistics" />
     </section>
 </template>
