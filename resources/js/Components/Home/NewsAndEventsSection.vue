@@ -119,7 +119,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
 .news-track {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: min(19rem, calc(100% - 1rem));
+    grid-auto-columns: min(21rem, calc(100% - 1rem));
     gap: 1.5rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
