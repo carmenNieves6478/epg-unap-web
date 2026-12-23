@@ -119,7 +119,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
 .news-track {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: calc(100% - 1rem);
+    grid-auto-columns: min(19rem, calc(100% - 1rem));
     gap: 1.5rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -172,12 +172,6 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
     color: var(--color-muted-text);
     opacity: 0.45;
     cursor: default;
-}
-
-@media (min-width: 640px) {
-    .news-track {
-        grid-auto-columns: calc((100% - 1.5rem) / 2);
-    }
 }
 
 @media (min-width: 1024px) {
