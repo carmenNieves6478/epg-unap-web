@@ -1,4 +1,6 @@
 <script setup>
+import AnimatedSectionHeading from '../AnimatedSectionHeading.vue';
+
 /**
  * @typedef {{ id: string, title: string, description: string }} Reason
  * @typedef {{ id: string, value: string, label: string }} Statistic
@@ -21,9 +23,11 @@ defineProps({
                 <p class="mb-4 text-sm font-semibold tracking-wide text-primary">
                     {{ content.eyebrow }}
                 </p>
-                <h2 id="why-choose-us-title" class="max-w-xl text-3xl leading-tight font-extrabold text-main sm:text-4xl">
-                    {{ content.title }}
-                </h2>
+                <AnimatedSectionHeading
+                    id="why-choose-us-title"
+                    :title="content.title"
+                    class="max-w-xl text-3xl leading-tight font-extrabold text-main sm:text-4xl"
+                />
                 <p class="mt-5 max-w-xl text-base leading-7 text-secondary-text">
                     {{ content.description }}
                 </p>
