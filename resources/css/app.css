@@ -13,6 +13,8 @@
     --color-surface: #FFFFFF;
     --color-muted-bg: #F1F5F9;
     --color-subtle: #E2E8F0;
+    --color-card-border: color-mix(in srgb, var(--color-secondary) 24%, transparent);
+    --radius-card: 12px;
     --color-main: #051937;
     --color-secondary-text: #475569;
     --color-muted-text: #64748B;

@@ -54,13 +54,14 @@ defineProps({
     position: relative;
     display: flex;
     min-width: 0;
-    min-height: 420px;
+    min-height: 380px;
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
     isolation: isolate;
-    border-radius: 20px;
-    padding: 24px 24px 40px;
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-card);
+    padding: 20px 20px 32px;
     background: var(--color-secondary);
     color: white;
     text-decoration: none;
@@ -109,7 +110,7 @@ defineProps({
     line-height: 1.5;
 }
 
-.academic-offer-card-copy { margin-top: 96px; }
+.academic-offer-card-copy { margin-top: 80px; }
 .academic-offer-card h3 {
     margin: 0;
     color: white;
