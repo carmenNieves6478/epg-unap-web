@@ -15,6 +15,7 @@ class HomeController extends Controller
                 'name' => 'Escuela de Posgrado',
                 'university' => 'Universidad Nacional del Altiplano - Puno',
             ],
+            'whyChooseUs' => config('home.why_choose_us'),
         ]);
     }
 }

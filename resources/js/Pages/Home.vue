@@ -1,9 +1,11 @@
 <script setup>
 import { Head } from '@inertiajs/vue3';
 import PublicLayout from '../Layouts/PublicLayout.vue';
+import WhyChooseUsSection from '../Components/Home/WhyChooseUsSection.vue';
 
 defineProps({
     institution: Object,
+    whyChooseUs: { type: Object, required: true },
 });
 </script>
 
@@ -23,5 +25,6 @@ defineProps({
                 </p>
             </div>
         </section>
+        <WhyChooseUsSection :content="whyChooseUs" />
     </PublicLayout>
 </template>
