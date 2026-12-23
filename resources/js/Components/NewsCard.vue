@@ -14,6 +14,7 @@ defineProps({
         <div class="flex flex-1 flex-col p-6">
             <p class="text-xs font-semibold tracking-wide text-accent">{{ item.category }}</p>
             <h3 class="mt-3 text-xl leading-snug font-medium text-main">{{ item.title }}</h3>
+            <p v-if="item.excerpt" class="mt-3 text-sm leading-6 text-secondary-text">{{ item.excerpt }}</p>
             <div class="mt-auto flex justify-end pt-6">
                 <a
                     :href="item.image"

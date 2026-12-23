@@ -148,18 +148,22 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
     place-items: center;
     color: var(--color-main);
     cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
 }
 
 .news-pagination-button + .news-pagination-button {
     border-left: 1px solid var(--color-subtle);
 }
 
-.news-pagination-button:hover:not(:disabled) {
-    background: var(--color-accent-soft);
+.news-pagination-button:hover:not(:disabled),
+.news-pagination-button:active:not(:disabled),
+.news-pagination-button:focus-visible:not(:disabled) {
+    background: var(--color-secondary);
+    color: white;
 }
 
 .news-pagination-button:focus-visible {
-    outline: 2px solid var(--color-main);
+    outline: 2px solid white;
     outline-offset: -5px;
     border-radius: 999px;
 }
