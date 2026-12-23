@@ -38,7 +38,7 @@ const { animationReady, revealed } = useViewportReveal(heading, 0.25);
     height: 0.2em;
     min-height: 7px;
     margin-top: 0.08em;
-    background-color: var(--color-secondary);
+    background-color: var(--color-primary);
     mask: url('../../images/heading-brush-underline.svg') center / 100% 100% no-repeat;
 }
 
