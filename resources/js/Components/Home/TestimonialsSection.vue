@@ -2,6 +2,7 @@
 import { Link } from '@inertiajs/vue3';
 import AnimatedSectionHeading from '../UI/AnimatedSectionHeading.vue';
 import ViewportReveal from '../UI/ViewportReveal.vue';
+import PaperEdge from '../UI/PaperEdge.vue';
 
 defineProps({
     content: {
@@ -69,6 +70,7 @@ function themeFor(index) {
             class="testimonials-stage relative overflow-hidden py-16 sm:py-20 lg:py-24"
             :style="{ '--testimonials-bg-image': `url(${content.background_image})` }"
         >
+            <PaperEdge />
             <div class="testimonials-overlay" aria-hidden="true" />
 
             <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -137,20 +139,6 @@ function themeFor(index) {
 <style scoped>
 .testimonials-stage {
     background: var(--color-secondary-dark) var(--testimonials-bg-image) center / cover no-repeat;
-}
-
-.testimonials-stage::before {
-    position: absolute;
-    z-index: 2;
-    inset-inline: 0;
-    top: -1px;
-    height: 24px;
-    content: '';
-    pointer-events: none;
-    background: var(--color-page);
-    mask: url('../../../images/catalog-paper-edge.svg') center / 100% 100% no-repeat;
-    -webkit-mask: url('../../../images/catalog-paper-edge.svg') center / 100% 100% no-repeat;
-    transform: rotate(180deg);
 }
 
 .testimonials-overlay {

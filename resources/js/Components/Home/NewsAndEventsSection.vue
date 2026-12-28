@@ -3,6 +3,7 @@ import '../../../css/grain-texture.css';
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import AnimatedSectionHeading from '../UI/AnimatedSectionHeading.vue';
 import NewsCard from '../UI/NewsCard.vue';
+import PaperEdge from '../UI/PaperEdge.vue';
 
 const props = defineProps({
     content: { type: Object, required: true },
@@ -51,6 +52,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
 
 <template>
     <section id="noticias-y-eventos" class="news-section grain-texture py-16 sm:py-20 lg:py-24" aria-labelledby="news-events-title">
+        <PaperEdge />
         <div class="news-layout mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
             <header class="news-introduction">
                 <p class="mb-4 text-sm font-semibold tracking-wide text-white/80">{{ content.eyebrow }}</p>
@@ -96,19 +98,6 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
     z-index: 1;
     display: grid;
     gap: 2.5rem;
-}
-
-.news-section::after {
-    position: absolute;
-    z-index: 2;
-    inset-inline: 0;
-    top: -1px;
-    height: 24px;
-    content: '';
-    pointer-events: none;
-    background: var(--color-page);
-    mask: url('../../../images/catalog-paper-edge.svg') center / 100% 100% no-repeat;
-    transform: rotate(180deg);
 }
 
 .news-introduction {

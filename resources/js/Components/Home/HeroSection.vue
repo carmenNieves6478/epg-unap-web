@@ -1,5 +1,6 @@
 <script setup>
 import '../../../css/study-plans-hero.css';
+import PaperEdge from '../UI/PaperEdge.vue';
 
 defineProps({
     videoSrc: {
@@ -16,6 +17,7 @@ defineProps({
 <template>
     <section class="study-plan-explorer" aria-labelledby="public-study-plans-title">
         <div class="study-plan-hero" :style="{ '--plan-header-photo': `url(${posterSrc})` }">
+            <PaperEdge placement="bottom" color="var(--plan-gallery-bg)" :layer="3" />
             <!-- Video de fondo (streaming progresivo, sin recortar arriba) -->
             <video v-if="videoSrc" class="study-plan-hero-video" :src="videoSrc" :poster="posterSrc" autoplay muted loop
                 playsinline preload="metadata" aria-hidden="true" />
