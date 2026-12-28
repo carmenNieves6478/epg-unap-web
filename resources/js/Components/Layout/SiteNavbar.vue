@@ -202,7 +202,8 @@ onBeforeUnmount(() => {
 <template>
     <header
         ref="navRoot"
-        class="sticky top-0 z-40 border-b border-primary-dark bg-primary text-white shadow-sm"
+        class="sticky top-0 z-40 border-b border-white/10 text-white shadow-sm backdrop-blur-md transition-colors duration-200"
+        :class="isScrolled ? 'bg-primary/92' : 'bg-primary/72'"
         @keydown.escape="
             openDesktopMenu = null;
             pinnedDesktopMenu = null;
@@ -211,7 +212,7 @@ onBeforeUnmount(() => {
         <!-- NIVEL 2: Sub-barra superior (solo escritorio >= xl, se oculta al hacer scroll) -->
         <div
             v-show="!isScrolled"
-            class="hidden border-b border-white/15 bg-primary-dark xl:block"
+            class="hidden border-b border-white/15 bg-primary-dark/65 xl:block"
         >
             <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-2 text-[13px]">
                 <div class="flex items-center gap-2">

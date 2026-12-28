@@ -6,6 +6,11 @@
     min-width: 0;
 }
 
+:root[data-theme='maroon'] .study-plan-explorer {
+    --hero-promo-accent: var(--color-accent, #0f5c4e);
+    --hero-promo-on-accent: #ffffff;
+}
+
 /* Resaltado amarillo (#FFDD4D) con borde tipo papel roto detrás de "PROGRAMAS" */
 .ui-paint-highlight {
     position: relative;
@@ -29,7 +34,7 @@
     pointer-events: none;
 }
 
-/* Hero Banner (100% del alto restante debajo del navbar) */
+/* Hero Banner: sube detrás del navbar translúcido y llena exactamente 100svh */
 .study-plan-hero {
     --site-navbar-fallback: 70px;
     --plan-header-blue: var(--color-secondary, #051937);
@@ -39,9 +44,10 @@
     display: grid;
     align-items: center;
     overflow: hidden;
-    min-height: max(480px, calc(100vh - var(--site-navbar-height, var(--site-navbar-fallback))));
-    min-height: max(480px, calc(100svh - var(--site-navbar-height, var(--site-navbar-fallback))));
-    padding: clamp(32px, 5vh, 64px) clamp(24px, 7vw, 100px) calc(clamp(32px, 5vh, 64px) + 24px);
+    margin-top: calc(var(--site-navbar-height, var(--site-navbar-fallback)) * -1);
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: calc(var(--site-navbar-height, var(--site-navbar-fallback)) + clamp(24px, 4vh, 52px)) clamp(24px, 7vw, 100px) calc(clamp(32px, 5vh, 64px) + 24px);
     color: #ffffff;
     background: var(--plan-catalog-shade) var(--plan-header-photo, none) center top / cover no-repeat;
 }
@@ -227,9 +233,9 @@
     gap: 10px;
     min-height: 44px;
     padding: 10px 18px;
-    border: 1px solid rgb(255 255 255 / 55%);
+    border: 1.5px solid rgb(255 255 255 / 85%);
     border-radius: 6px;
-    background: color-mix(in srgb, var(--color-primary, #051937) 78%, transparent);
+    background: transparent;
     color: #ffffff;
     font-size: 14px;
     font-weight: 650;
@@ -238,7 +244,7 @@
 
 .study-plan-catalog-jump:is(:hover, :focus-visible) {
     border-color: #ffffff;
-    background: var(--color-primary, #051937);
+    background: rgb(255 255 255 / 14%);
 }
 
 @media (max-width: 767px) {

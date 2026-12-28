@@ -52,12 +52,16 @@
         var(--color-accent-dark),
         var(--color-accent)
     );
+    --numbers-pattern-bg: var(--color-accent);
+    --numbers-pattern-stroke: rgb(255 255 255 / 22%);
 }
 
 :root[data-theme='maroon'] {
     --color-primary: #8C1515;
     --color-primary-dark: #7A0000;
     --color-primary-soft: #FDF2F2;
+    --numbers-pattern-bg: var(--color-highlight);
+    --numbers-pattern-stroke: rgb(5 25 55 / 24%);
 }
 
 @layer base {

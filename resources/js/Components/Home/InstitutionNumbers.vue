@@ -39,7 +39,7 @@ const { animationReady, revealed } = useViewportReveal(band);
 
 <style scoped>
 .institution-numbers { --grain-opacity: 0.25; position: relative; overflow: hidden; background: var(--color-primary); color: white; }
-.numbers-pattern { position: absolute; inset: 0 auto 0 0; width: 88px; height: 100%; background: var(--color-accent); color: rgb(255 255 255 / 22%); }
+.numbers-pattern { position: absolute; inset: 0 auto 0 0; width: 88px; height: 100%; background: var(--numbers-pattern-bg, var(--color-accent)); color: var(--numbers-pattern-stroke, rgb(255 255 255 / 22%)); transition: background-color 200ms ease, color 200ms ease; }
 .numbers-inner { position: relative; display: grid; gap: 32px; max-width: 1280px; margin-inline: auto; padding: 44px 24px 44px 112px; }
 .numbers-eyebrow { margin-bottom: 10px; color: #bde9df; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .numbers-heading h3 { max-width: 240px; font-size: 24px; line-height: 1.5; font-weight: 700; }
