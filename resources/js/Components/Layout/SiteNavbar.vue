@@ -197,6 +197,7 @@ onBeforeUnmount(() => {
         />
         <header
             ref="navRoot"
+            data-site-navbar
             class="fixed inset-x-0 top-0 z-40 border-b border-white/10 text-white shadow-sm backdrop-blur-md transition-colors duration-200"
             :class="isScrolled ? 'bg-primary/92' : 'bg-primary/72'"
             @keydown.escape="

@@ -1,11 +1,12 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
+import { computed, ref, useId } from 'vue';
 
 /**
  * @typedef {{ id: string, title: string, label: string, description: string,
  * image: string, image_position?: string, tone: string, href: string|null }} AcademicCategory
  */
-defineProps({
+const props = defineProps({
     offer: {
         type: /** @type {import('vue').PropType<AcademicCategory>} */ (Object),
         required: true,
@@ -15,6 +16,22 @@ defineProps({
         default: false,
     },
 });
+
+const expanded = ref(false);
+const hovered = ref(false);
+const detailsId = useId();
+const detailsVisible = computed(() => !props.revealOnHover || expanded.value || hovered.value);
+
+function previewDetails() {
+    if (props.revealOnHover && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        hovered.value = true;
+    }
+}
+
+function toggleDetails() {
+    expanded.value = !detailsVisible.value;
+    hovered.value = false;
+}
 </script>
 
 <template>
@@ -24,10 +41,14 @@ defineProps({
         class="academic-offer-card"
         :class="[
             `academic-offer-card--${offer.tone}`,
-            { 'has-link': offer.href, 'is-reveal-on-hover': revealOnHover },
+            { 'has-link': offer.href, 'is-reveal-on-hover': revealOnHover, 'is-details-visible': detailsVisible },
         ]"
         :aria-labelledby="`academic-category-${offer.id}`"
         data-ui="academic-offer-card"
+        @mouseenter="previewDetails"
+        @mouseleave="hovered = false"
+        @focusin="offer.href && revealOnHover && (hovered = true)"
+        @focusout="offer.href && (hovered = false)"
     >
         <img
             :src="offer.image"
@@ -44,7 +65,7 @@ defineProps({
         <p class="academic-offer-card-label">{{ offer.label }}</p>
         <div class="academic-offer-card-copy">
             <h3 :id="`academic-category-${offer.id}`">{{ offer.title }}</h3>
-            <div class="academic-offer-card-details">
+            <div :id="detailsId" class="academic-offer-card-details" :inert="!detailsVisible" :aria-hidden="!detailsVisible">
                 <p class="academic-offer-card-description">{{ offer.description }}</p>
             </div>
             <span v-if="offer.href" class="academic-offer-card-link" aria-hidden="true">
@@ -53,6 +74,16 @@ defineProps({
                     <path d="M5 12h14m-6-6 6 6-6 6" />
                 </svg>
             </span>
+            <button
+                v-else-if="revealOnHover"
+                type="button"
+                class="mt-3 inline-flex min-h-11 items-center rounded-md border border-white/50 px-3 text-sm font-medium text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight"
+                :aria-expanded="detailsVisible"
+                :aria-controls="detailsId"
+                @click="toggleDetails"
+            >
+                {{ detailsVisible ? 'Ocultar detalles' : 'Ver detalles' }}
+            </button>
         </div>
     </component>
 </template>
@@ -152,20 +183,25 @@ defineProps({
     transition: margin-top 340ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.is-reveal-on-hover:hover .academic-offer-card-details,
-.is-reveal-on-hover:focus-within .academic-offer-card-details {
+.is-reveal-on-hover.is-details-visible .academic-offer-card-details {
     grid-template-rows: 1fr;
     opacity: 1;
 }
 
-.is-reveal-on-hover:hover .academic-offer-card-description,
-.is-reveal-on-hover:focus-within .academic-offer-card-description {
+.is-reveal-on-hover.is-details-visible .academic-offer-card-description {
     margin-top: 14px;
 }
 
 .academic-offer-card-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 14px; font-weight: 600; }
 .academic-offer-card-link svg { width: 18px; height: 18px; }
 .has-link:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 5px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .is-reveal-on-hover .academic-offer-card-details,
+    .is-reveal-on-hover .academic-offer-card-description {
+        transition: none;
+    }
+}
 
 @media (prefers-reduced-motion: no-preference) {
     .academic-offer-card {

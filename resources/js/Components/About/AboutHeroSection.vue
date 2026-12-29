@@ -5,12 +5,29 @@ defineProps({
     hero: { type: Object, required: true },
 });
 
-function scrollToSection(id) {
+function scrollToSection(event, id) {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const target = document.getElementById(id);
     if (!target) return;
-    const offset = 92;
-    const top = target.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top, behavior: 'smooth' });
+    event.preventDefault();
+
+    const navbarHeight = document.querySelector('[data-site-navbar]')?.getBoundingClientRect().height || 0;
+    const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navbarHeight - 16);
+    const hash = `#${id}`;
+    if (window.location.hash !== hash) {
+        window.history.pushState(window.history.state, '', hash);
+    }
+
+    const focusTarget = target.querySelector('h2, h3') || target;
+    if (!focusTarget.hasAttribute('tabindex')) {
+        focusTarget.setAttribute('tabindex', '-1');
+        focusTarget.addEventListener('blur', () => focusTarget.removeAttribute('tabindex'), { once: true });
+    }
+    focusTarget.focus({ preventScroll: true });
+    window.scrollTo({
+        top,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
 }
 </script>
 
@@ -58,7 +75,7 @@ function scrollToSection(id) {
                     :key="anchor.id"
                     :href="`#${anchor.id}`"
                     class="group relative shrink-0 whitespace-nowrap py-1 text-sm font-medium text-white/85 transition-colors hover:text-white"
-                    @click.prevent="scrollToSection(anchor.id)"
+                    @click="scrollToSection($event, anchor.id)"
                 >
                     <span>{{ anchor.label }}</span>
                     <span
