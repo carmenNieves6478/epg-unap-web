@@ -3,6 +3,7 @@ import { computed, ref } from 'vue';
 import AnimatedSectionHeading from '../UI/AnimatedSectionHeading.vue';
 import ViewportReveal from '../UI/ViewportReveal.vue';
 import TabList from '../UI/TabList.vue';
+import AuthorityCard from './AuthorityCard.vue';
 
 const props = defineProps({
     authorities: { type: Object, required: true },
@@ -45,24 +46,6 @@ const filteredAuthorities = computed(() => {
     });
 });
 
-function getInitials(name) {
-    const cleaned = name.replace(/^(Dr\.|Dra\.|Mg\.|M\.Sc\.|Lic\.|Ing\.)\s*/i, '').trim();
-    const parts = cleaned.split(/\s+/);
-    return ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase();
-}
-
-function categoryBadgeClass(category) {
-    switch (category) {
-        case 'rector':
-            return 'bg-primary text-white';
-        case 'director':
-            return 'bg-primary-dark text-white';
-        case 'coordinator':
-            return 'bg-accent text-white';
-        default:
-            return 'bg-primary-soft text-primary';
-    }
-}
 </script>
 
 <template>
@@ -128,66 +111,11 @@ function categoryBadgeClass(category) {
                         v-if="filteredAuthorities.length"
                         class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
                     >
-                        <article
+                        <AuthorityCard
                             v-for="person in filteredAuthorities"
                             :key="`${person.name}-${person.faculty || person.role}`"
-                            class="flex flex-col rounded-md border border-slate-200/90 bg-slate-50/50 p-5 transition hover:-translate-y-0.5 hover:border-primary/35 hover:bg-white hover:shadow-sm"
-                        >
-                            <div class="flex items-start gap-3.5">
-                                <img
-                                    v-if="person.photo"
-                                    :src="person.photo"
-                                    :alt="person.name"
-                                    class="h-14 w-14 shrink-0 rounded-full border-2 border-primary-soft object-cover object-top"
-                                    loading="lazy"
-                                />
-                                <div
-                                    v-else
-                                    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-soft font-display text-sm font-extrabold text-primary"
-                                    aria-hidden="true"
-                                >
-                                    {{ getInitials(person.name) }}
-                                </div>
-
-                                <div class="min-w-0 flex-1">
-                                    <span
-                                        class="inline-block rounded-md px-2.5 py-0.5 text-[11px] font-semibold"
-                                        :class="categoryBadgeClass(person.category)"
-                                    >
-                                        {{ person.categoryLabel }}
-                                    </span>
-                                    <h3 class="mt-1.5 font-display text-base font-bold leading-snug text-main">
-                                        {{ person.name }}
-                                    </h3>
-                                </div>
-                            </div>
-
-                            <p class="mt-3 text-sm font-medium text-slate-700">
-                                {{ person.role }}
-                                <span v-if="person.faculty" class="text-primary">
-                                    — Facultad de {{ person.faculty }}
-                                </span>
-                            </p>
-
-                            <p
-                                v-if="person.description"
-                                class="mt-2 text-left sm:text-justify text-xs leading-relaxed text-slate-600"
-                            >
-                                {{ person.description }}
-                            </p>
-
-                            <div
-                                v-if="person.email"
-                                class="mt-auto border-t border-slate-100 pt-3 text-xs"
-                            >
-                                <a
-                                    :href="`mailto:${person.email}`"
-                                    class="font-semibold text-primary underline underline-offset-2 hover:text-primary-dark"
-                                >
-                                    {{ person.email }}
-                                </a>
-                            </div>
-                        </article>
+                            :person="person"
+                        />
                     </div>
 
                     <div
