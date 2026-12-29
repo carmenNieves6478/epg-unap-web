@@ -179,7 +179,7 @@ return [
     'authorities' => [
         'categories' => [
             ['key' => 'all', 'label' => 'Todas'],
-            ['key' => 'rector', 'label' => 'Alta Dirección'],
+            ['key' => 'rector', 'label' => 'Autoridades universitarias'],
             ['key' => 'director', 'label' => 'Dirección EPG'],
             ['key' => 'coordinator', 'label' => 'Coordinaciones'],
             ['key' => 'unit', 'label' => 'Unidades de Posgrado'],
