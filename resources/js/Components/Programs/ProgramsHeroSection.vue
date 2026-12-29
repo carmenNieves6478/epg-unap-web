@@ -4,12 +4,12 @@ import PaperEdge from '../UI/PaperEdge.vue';
 
 const props = defineProps({
     hero: { type: Object, required: true },
-    programs: { type: Array, required: true },
+    programs: { type: Array, default: () => [] },
 });
 
 const numberFormat = new Intl.NumberFormat('es-PE');
 const statistics = computed(() => {
-    const totals = props.programs.reduce((summary, program) => ({
+    const totals = (props.programs || []).reduce((summary, program) => ({
         programs: summary.programs + 1,
         mentions: summary.mentions + (program.mentions?.length || 0),
         total_vacancies: summary.total_vacancies + Number(program.total_vacancies || 0),
@@ -18,7 +18,7 @@ const statistics = computed(() => {
 
     return (props.hero.stats || []).map((stat) => ({
         label: stat.label,
-        value: numberFormat.formatToParts(totals[stat.metric]).map((part) => part.type === 'group' ? ' ' : part.value).join(''),
+        value: stat.value ?? numberFormat.formatToParts(totals[stat.metric] ?? 0).map((part) => part.type === 'group' ? ' ' : part.value).join(''),
     }));
 });
 </script>
