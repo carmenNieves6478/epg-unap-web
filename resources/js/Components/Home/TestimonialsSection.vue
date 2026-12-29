@@ -42,12 +42,13 @@ function themeFor(index) {
         <!-- Encabezado fuera de la imagen (fondo claro limpio) -->
         <div class="bg-page pb-10 pt-16 sm:pb-12 sm:pt-20 lg:pt-24">
             <div class="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-                <p class="mb-4 text-sm font-semibold tracking-wide text-accent">
+                <p class="mb-4 text-sm font-semibold tracking-wide text-muted-text">
                     {{ content.eyebrow }}
                 </p>
                 <AnimatedSectionHeading
                     id="testimonials-title"
                     :title="content.title"
+                    underline-color="#DC2626"
                     class="mx-auto text-3xl leading-tight font-extrabold text-main sm:text-4xl"
                 />
                 <p class="mx-auto mt-5 max-w-2xl text-base leading-7 text-secondary-text">

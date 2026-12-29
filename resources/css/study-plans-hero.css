@@ -43,7 +43,6 @@
     isolation: isolate;
     display: grid;
     align-items: center;
-    overflow: hidden;
     margin-top: calc(var(--site-navbar-height, var(--site-navbar-fallback)) * -1);
     min-height: 100vh;
     min-height: 100svh;

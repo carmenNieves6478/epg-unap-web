@@ -2,6 +2,7 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../js/**/*.vue';
 
 @theme {
     /* Tipografía */
@@ -54,6 +55,9 @@
     );
     --numbers-pattern-bg: var(--color-accent);
     --numbers-pattern-stroke: rgb(255 255 255 / 22%);
+    --history-tab-bg: var(--color-accent);
+    --history-tab-text: #ffffff;
+    --featured-agreement-edge: var(--color-highlight);
 }
 
 :root[data-theme='maroon'] {
@@ -62,6 +66,9 @@
     --color-primary-soft: #FDF2F2;
     --numbers-pattern-bg: var(--color-highlight);
     --numbers-pattern-stroke: rgb(5 25 55 / 24%);
+    --history-tab-bg: var(--color-highlight);
+    --history-tab-text: var(--color-secondary);
+    --featured-agreement-edge: var(--color-accent);
 }
 
 @layer base {

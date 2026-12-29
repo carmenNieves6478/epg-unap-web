@@ -23,7 +23,7 @@ defineProps({
         <div class="bg-surface py-16 sm:py-20 lg:py-24">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <header class="max-w-3xl text-left">
-                    <p class="mb-4 text-sm font-semibold tracking-wide text-accent">
+                    <p class="mb-4 text-sm font-semibold tracking-wide text-muted-text">
                         {{ content.eyebrow }}
                     </p>
                     <AnimatedSectionHeading

@@ -15,12 +15,16 @@ export function useViewportReveal(target, threshold = 0.2) {
         }
 
         observer = new IntersectionObserver(([entry]) => {
-            if (entry.intersectionRatio >= threshold) {
+            if (
+                entry.isIntersecting &&
+                (entry.intersectionRatio >= threshold ||
+                    entry.boundingClientRect.height > window.innerHeight * 0.75)
+            ) {
                 revealed.value = true;
             } else if (!entry.isIntersecting) {
                 revealed.value = false;
             }
-        }, { threshold: [0, threshold] });
+        }, { threshold: [0, 0.01, threshold] });
 
         animationReady.value = true;
         observer.observe(target.value);

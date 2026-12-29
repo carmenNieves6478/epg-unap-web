@@ -12,10 +12,11 @@ defineProps({
     <section id="oferta-academica" class="bg-page py-16 sm:py-20 lg:py-24" aria-labelledby="academic-offer-title">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <header class="max-w-3xl text-left">
-                <p class="mb-4 text-sm font-semibold tracking-wide text-primary">{{ content.eyebrow }}</p>
+                <p class="mb-4 text-sm font-semibold tracking-wide text-muted-text">{{ content.eyebrow }}</p>
                 <AnimatedSectionHeading
                     id="academic-offer-title"
                     :title="content.title"
+                    underline-color="#0D9488"
                     class="text-3xl leading-tight font-extrabold text-main sm:text-4xl"
                 />
                 <p class="mt-5 text-base leading-7 text-secondary-text">{{ content.description }}</p>

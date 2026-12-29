@@ -9,7 +9,7 @@ function toggleSection(key) {
 }
 
 const siteMapLeft = [
-    { label: 'La Escuela', href: '/presentacion' },
+    { label: 'Nosotros', href: '/nosotros' },
     { label: 'Maestrías', href: '/maestrias' },
     { label: 'Doctorados', href: '/doctorados' },
     { label: 'Educación Continua', href: '/programa-educacion-continua' },
@@ -21,7 +21,7 @@ const siteMapRight = [
     { label: 'Idiomas', href: '/cursos-idiomas' },
     { label: 'Investigación', href: '/investigacion' },
     { label: 'Revista', href: '/revista' },
-    { label: 'Convenios', href: '/convenios' },
+    { label: 'Convenios', href: '/nosotros#convenios' },
     { label: 'Documentos', href: '/documentos' },
     { label: 'Contacto', href: '/contacto' },
 ];

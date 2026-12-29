@@ -10,6 +10,10 @@ defineProps({
         type: /** @type {import('vue').PropType<AcademicCategory>} */ (Object),
         required: true,
     },
+    revealOnHover: {
+        type: Boolean,
+        default: false,
+    },
 });
 </script>
 
@@ -18,7 +22,10 @@ defineProps({
         :is="offer.href ? Link : 'article'"
         :href="offer.href || undefined"
         class="academic-offer-card"
-        :class="[`academic-offer-card--${offer.tone}`, { 'has-link': offer.href }]"
+        :class="[
+            `academic-offer-card--${offer.tone}`,
+            { 'has-link': offer.href, 'is-reveal-on-hover': revealOnHover },
+        ]"
         :aria-labelledby="`academic-category-${offer.id}`"
         data-ui="academic-offer-card"
     >
@@ -37,7 +44,9 @@ defineProps({
         <p class="academic-offer-card-label">{{ offer.label }}</p>
         <div class="academic-offer-card-copy">
             <h3 :id="`academic-category-${offer.id}`">{{ offer.title }}</h3>
-            <p class="academic-offer-card-description">{{ offer.description }}</p>
+            <div class="academic-offer-card-details">
+                <p class="academic-offer-card-description">{{ offer.description }}</p>
+            </div>
             <span v-if="offer.href" class="academic-offer-card-link" aria-hidden="true">
                 Conocer más
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -72,6 +81,7 @@ defineProps({
 .academic-offer-card--blue { --card-accent: var(--color-info); }
 .academic-offer-card--secondary { --card-accent: var(--color-primary); }
 .academic-offer-card--highlight { --card-accent: var(--color-highlight); }
+.academic-offer-card--agreement { --card-accent: var(--featured-agreement-edge, var(--color-highlight)); }
 
 .academic-offer-card-image,
 .academic-offer-card-shade {
@@ -126,6 +136,31 @@ defineProps({
     color: rgb(255 255 255 / 92%);
     font-size: 14px;
     line-height: 1.75;
+}
+
+.is-reveal-on-hover .academic-offer-card-details {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+}
+
+.is-reveal-on-hover .academic-offer-card-description {
+    min-height: 0;
+    overflow: hidden;
+    margin-top: 0;
+    transition: margin-top 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-reveal-on-hover:hover .academic-offer-card-details,
+.is-reveal-on-hover:focus-within .academic-offer-card-details {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.is-reveal-on-hover:hover .academic-offer-card-description,
+.is-reveal-on-hover:focus-within .academic-offer-card-description {
+    margin-top: 14px;
 }
 
 .academic-offer-card-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 14px; font-weight: 600; }

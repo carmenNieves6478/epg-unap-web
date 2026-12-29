@@ -5,6 +5,7 @@ import { useViewportReveal } from '../../composables/useViewportReveal';
 defineProps({
     id: { type: String, required: true },
     title: { type: String, required: true },
+    underlineColor: { type: String, default: 'var(--color-heading-underline)' },
 });
 
 const heading = ref(null);
@@ -19,7 +20,11 @@ const { animationReady, revealed } = useViewportReveal(heading, 0.25);
         :class="{ 'is-ready': animationReady, 'is-revealed': revealed }"
     >
         <span class="animated-section-heading-text">{{ title }}</span>
-        <span class="animated-section-heading-brush" aria-hidden="true" />
+        <span
+            class="animated-section-heading-brush"
+            :style="{ backgroundColor: underlineColor }"
+            aria-hidden="true"
+        />
     </h2>
 </template>
 
@@ -35,11 +40,14 @@ const { animationReady, revealed } = useViewportReveal(heading, 0.25);
 
 .animated-section-heading-brush {
     display: block;
+    width: min(100%, 10.5rem);
     height: 0.2em;
     min-height: 7px;
-    margin-top: 0.08em;
+    margin-top: 0.14em;
+    margin-right: auto;
     background-color: var(--color-heading-underline);
     mask: url('../../../images/heading-brush-underline.svg') center / 100% 100% no-repeat;
+    -webkit-mask: url('../../../images/heading-brush-underline.svg') center / 100% 100% no-repeat;
 }
 
 @media (prefers-reduced-motion: no-preference) {

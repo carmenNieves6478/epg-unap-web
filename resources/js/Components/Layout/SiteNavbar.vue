@@ -34,23 +34,7 @@ const utilityLinks = [
 
 // Barra principal (Nivel 1 — 7 ítems)
 const mainNav = [
-    {
-        key: 'nosotros',
-        label: 'Nosotros',
-        items: [
-            { label: 'Presentación', href: '/presentacion' },
-            { label: 'Visión y Misión', href: '/mision-vision' },
-            {
-                groupLabel: 'Equipo de trabajo',
-                children: [
-                    { label: 'Autoridades', href: '/autoridades' },
-                    { label: 'Equipo administrativo', href: '/equipo-administrativo' },
-                    { label: 'Directorio de programas', href: '/directorio' },
-                ],
-            },
-            { label: 'Convenios', href: '/convenios' },
-        ],
-    },
+    { key: 'nosotros', label: 'Nosotros', href: '/nosotros' },
     { key: 'maestrias', label: 'Maestrías', href: '/maestrias' },
     { key: 'doctorados', label: 'Doctorados', href: '/doctorados' },
     { key: 'continua', label: 'Educación Continua', href: '/programa-educacion-continua' },
@@ -175,7 +159,12 @@ function syncNavbarHeight() {
 }
 
 function handleScroll() {
-    isScrolled.value = window.scrollY > 24;
+    const y = window.scrollY;
+    if (!isScrolled.value && y > 72) {
+        isScrolled.value = true;
+    } else if (isScrolled.value && y < 16) {
+        isScrolled.value = false;
+    }
 }
 
 onMounted(() => {
@@ -200,15 +189,21 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <header
-        ref="navRoot"
-        class="sticky top-0 z-40 border-b border-white/10 text-white shadow-sm backdrop-blur-md transition-colors duration-200"
-        :class="isScrolled ? 'bg-primary/92' : 'bg-primary/72'"
-        @keydown.escape="
-            openDesktopMenu = null;
-            pinnedDesktopMenu = null;
-        "
-    >
+    <div class="shrink-0">
+        <!-- Espaciador fijo para evitar saltos de layout (CLS/jitter) al compactar el header -->
+        <div
+            aria-hidden="true"
+            class="h-[var(--site-navbar-height,70px)] xl:h-[var(--site-navbar-height,118px)]"
+        />
+        <header
+            ref="navRoot"
+            class="fixed inset-x-0 top-0 z-40 border-b border-white/10 text-white shadow-sm backdrop-blur-md transition-colors duration-200"
+            :class="isScrolled ? 'bg-primary/92' : 'bg-primary/72'"
+            @keydown.escape="
+                openDesktopMenu = null;
+                pinnedDesktopMenu = null;
+            "
+        >
         <!-- NIVEL 2: Sub-barra superior (solo escritorio >= xl, se oculta al hacer scroll) -->
         <div
             v-show="!isScrolled"
@@ -785,5 +780,6 @@ onBeforeUnmount(() => {
                 </div>
             </div>
         </div>
-    </header>
+        </header>
+    </div>
 </template>
