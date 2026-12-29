@@ -4,13 +4,19 @@ import AcademicOfferCard from '../UI/AcademicOfferCard.vue';
 import AnimatedSectionHeading from '../UI/AnimatedSectionHeading.vue';
 import GeometricBackgroundPatterns from '../UI/GeometricBackgroundPatterns.vue';
 import ViewportReveal from '../UI/ViewportReveal.vue';
+import TabList from '../UI/TabList.vue';
 
 const props = defineProps({
     history: { type: Array, required: true },
     agreements: { type: Object, required: true },
 });
 
-const activeAgreementTab = ref('international'); // 'international' | 'national' | 'networks'
+const activeAgreementTab = ref('international');
+const agreementTabs = computed(() => [
+    { key: 'international', label: `Internacionales (${props.agreements.international.length})` },
+    { key: 'national', label: `Nacionales (${props.agreements.national.length})` },
+    { key: 'networks', label: 'Redes y Beneficios' },
+]);
 
 const featuredAgreementOffer = computed(() => ({
     id: 'convenio-miagua',
@@ -42,7 +48,6 @@ const featuredAgreementOffer = computed(() => ({
                     <AnimatedSectionHeading
                         id="about-epg-title"
                         title="Sobre la Escuela de Posgrado"
-                        underline-color="#DC2626"
                         class="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
                     />
                     <p class="mt-4 text-base leading-relaxed text-white/90">
@@ -75,7 +80,7 @@ const featuredAgreementOffer = computed(() => ({
                                     <h4 class="font-display text-base font-bold text-slate-900">
                                         {{ milestone.title }}
                                     </h4>
-                                    <p class="mt-2 text-justify text-sm leading-relaxed text-slate-600">
+                                    <p class="mt-2 text-left sm:text-justify text-sm leading-relaxed text-slate-600">
                                         {{ milestone.description }}
                                     </p>
                                 </article>
@@ -134,57 +139,17 @@ const featuredAgreementOffer = computed(() => ({
 
                         <!-- Derecha (mismo nivel): Pestañas tipo carpeta por encima del panel de convenios -->
                         <div class="lg:col-span-7">
-                            <div
-                                role="tablist"
-                                aria-label="Tipos de convenios"
-                                class="ml-3 flex flex-wrap items-end gap-1.5"
-                            >
-                                <button
-                                    type="button"
-                                    role="tab"
-                                    :aria-selected="activeAgreementTab === 'international'"
-                                    class="rounded-t-md px-4 py-2 font-display text-xs font-bold tracking-wide transition sm:text-sm"
-                                    :class="
-                                        activeAgreementTab === 'international'
-                                            ? 'agreement-folder-tab--active shadow-xs'
-                                            : 'border border-b-0 border-slate-200 bg-slate-200/70 text-slate-700 hover:bg-slate-200 hover:text-primary'
-                                    "
-                                    @click="activeAgreementTab = 'international'"
-                                >
-                                    Internacionales ({{ agreements.international.length }})
-                                </button>
-                                <button
-                                    type="button"
-                                    role="tab"
-                                    :aria-selected="activeAgreementTab === 'national'"
-                                    class="rounded-t-md px-4 py-2 font-display text-xs font-bold tracking-wide transition sm:text-sm"
-                                    :class="
-                                        activeAgreementTab === 'national'
-                                            ? 'agreement-folder-tab--active shadow-xs'
-                                            : 'border border-b-0 border-slate-200 bg-slate-200/70 text-slate-700 hover:bg-slate-200 hover:text-primary'
-                                    "
-                                    @click="activeAgreementTab = 'national'"
-                                >
-                                    Nacionales ({{ agreements.national.length }})
-                                </button>
-                                <button
-                                    type="button"
-                                    role="tab"
-                                    :aria-selected="activeAgreementTab === 'networks'"
-                                    class="rounded-t-md px-4 py-2 font-display text-xs font-bold tracking-wide transition sm:text-sm"
-                                    :class="
-                                        activeAgreementTab === 'networks'
-                                            ? 'agreement-folder-tab--active shadow-xs'
-                                            : 'border border-b-0 border-slate-200 bg-slate-200/70 text-slate-700 hover:bg-slate-200 hover:text-primary'
-                                    "
-                                    @click="activeAgreementTab = 'networks'"
-                                >
-                                    Redes y Beneficios
-                                </button>
-                            </div>
+                            <TabList
+                                id="agreement-tab"
+                                v-model="activeAgreementTab"
+                                label="Tipos de convenios"
+                                panel-id="agreement-panel"
+                                :items="agreementTabs"
+                                class="ml-3"
+                            />
 
                             <!-- Panel contenedor blanco tipo carpeta debajo de las pestañas -->
-                            <div class="rounded-md border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                            <div id="agreement-panel" role="tabpanel" :aria-labelledby="`agreement-tab-${activeAgreementTab}`" tabindex="0" class="rounded-md border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
                                 <div
                                     v-if="activeAgreementTab === 'international'"
                                     class="grid gap-3.5 sm:grid-cols-2"
@@ -314,11 +279,6 @@ const featuredAgreementOffer = computed(() => ({
 
 .history-card-group:hover .history-card-backdrop {
     transform: translate(3px, 3px);
-}
-
-.agreement-folder-tab--active {
-    background-color: var(--color-primary);
-    color: #ffffff;
 }
 
 .featured-agreement-card.academic-offer-card {

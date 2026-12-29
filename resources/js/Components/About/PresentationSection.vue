@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { computed, nextTick, ref } from 'vue';
 import AnimatedSectionHeading from '../UI/AnimatedSectionHeading.vue';
 import ViewportReveal from '../UI/ViewportReveal.vue';
 
@@ -8,9 +8,29 @@ defineProps({
 });
 
 const showTrajectory = ref(false);
+const hoverTrajectory = ref(false);
+const trajectoryToggle = ref(null);
+const trajectoryVisible = computed(() => showTrajectory.value || hoverTrajectory.value);
 
 function toggleTrajectory() {
-    showTrajectory.value = !showTrajectory.value;
+    if (trajectoryVisible.value) {
+        closeTrajectory();
+        return;
+    }
+    showTrajectory.value = true;
+    hoverTrajectory.value = false;
+}
+
+function closeTrajectory() {
+    showTrajectory.value = false;
+    hoverTrajectory.value = false;
+    nextTick(() => trajectoryToggle.value?.focus());
+}
+
+function previewTrajectory() {
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        hoverTrajectory.value = true;
+    }
 }
 </script>
 
@@ -30,13 +50,13 @@ function toggleTrajectory() {
                         class="font-display text-3xl font-extrabold tracking-tight text-primary sm:text-4xl"
                     />
 
-                    <div class="mt-6 space-y-4 text-justify text-base leading-[1.78] text-slate-700 sm:text-[17px]">
+                    <div class="mt-6 space-y-4 text-left sm:text-justify text-base leading-[1.78] text-slate-700 sm:text-[17px]">
                         <p v-for="(paragraph, idx) in presentation.paragraphs" :key="idx">
                             {{ paragraph }}
                         </p>
                     </div>
 
-                    <blockquote class="presentation-quote relative mt-7 pl-11 text-justify text-base font-medium italic leading-relaxed text-slate-700 sm:text-[17px]">
+                    <blockquote class="presentation-quote relative mt-7 pl-11 text-left sm:text-justify text-base font-medium italic leading-relaxed text-slate-700 sm:text-[17px]">
                         <svg
                             class="presentation-quote-mark"
                             viewBox="0 0 24 24"
@@ -56,15 +76,22 @@ function toggleTrajectory() {
                     <div class="mx-auto max-w-md pr-4 pb-4 lg:ml-auto lg:mr-0">
                         <div
                             class="director-card-wrapper"
-                            :class="{ 'is-active': showTrajectory }"
-                            role="button"
-                            tabindex="0"
-                            :aria-pressed="showTrajectory"
-                            aria-label="Ver trayectoria académica del Director"
+                            :class="{ 'is-active': trajectoryVisible }"
                             @click="toggleTrajectory"
-                            @keydown.enter.prevent="toggleTrajectory"
-                            @keydown.space.prevent="toggleTrajectory"
+                            @mouseenter="previewTrajectory"
+                            @mouseleave="hoverTrajectory = false"
+                            @keydown.esc.stop="closeTrajectory"
                         >
+                            <button
+                                ref="trajectoryToggle"
+                                type="button"
+                                class="director-trajectory-toggle absolute top-3 right-3 z-10 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
+                                :aria-expanded="trajectoryVisible"
+                                aria-controls="director-trajectory"
+                                @click.stop="toggleTrajectory"
+                            >
+                                {{ trajectoryVisible ? 'Cerrar trayectoria' : 'Ver trayectoria' }}
+                            </button>
                             <!-- Marco amarillo desplazado (solo se desplaza hacia la derecha en hover) -->
                             <div class="director-offset-frame" aria-hidden="true" />
 
@@ -87,14 +114,11 @@ function toggleTrajectory() {
                                             {{ presentation.director.role }}
                                         </p>
                                     </div>
-                                    <span class="shrink-0 rounded-md border border-white/75 bg-white/10 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white">
-                                        Trayectoria
-                                    </span>
                                 </div>
 
                                 <!-- Capa de Trayectoria que aparece suavemente tras el zoom -->
-                                <div class="director-trajectory-overlay">
-                                    <div class="director-trajectory-content">
+                                <div class="director-trajectory-overlay" :inert="!trajectoryVisible" :aria-hidden="!trajectoryVisible">
+                                    <div id="director-trajectory" class="director-trajectory-content" role="region" aria-label="Trayectoria académica del director" tabindex="0" @click.stop @focusin="showTrajectory = true">
                                         <div class="border-b border-white/20 pb-2">
                                             <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-white/80">
                                                 Trayectoria Académica
@@ -104,7 +128,7 @@ function toggleTrajectory() {
                                             </h3>
                                         </div>
 
-                                        <ul class="mt-2 space-y-2 text-justify">
+                                        <ul class="mt-2 space-y-2 text-left sm:text-justify">
                                             <li
                                                 v-for="item in presentation.trajectory"
                                                 :key="item.degree"
@@ -163,7 +187,6 @@ function toggleTrajectory() {
     aspect-ratio: 4 / 4.85;
     width: 100%;
     cursor: pointer;
-    outline: none;
 }
 
 .director-offset-frame {
@@ -176,7 +199,6 @@ function toggleTrajectory() {
 }
 
 /* El borde amarillo sin redondeo se desplaza sutilmente hacia la derecha y abajo en hover */
-.director-card-wrapper:hover .director-offset-frame,
 .director-card-wrapper.is-active .director-offset-frame {
     transform: translate(4px, 4px);
 }
@@ -201,7 +223,6 @@ function toggleTrajectory() {
     transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.director-card-wrapper:hover .director-photo,
 .director-card-wrapper.is-active .director-photo {
     transform: scale(1.06);
 }
@@ -221,7 +242,6 @@ function toggleTrajectory() {
     transition-delay: 0ms;
 }
 
-.director-card-wrapper:hover .director-front-caption,
 .director-card-wrapper.is-active .director-front-caption {
     opacity: 0;
     transition-delay: 240ms;
@@ -245,24 +265,33 @@ function toggleTrajectory() {
     display: flex;
     flex-direction: column;
     height: 100%;
-    padding: 1.05rem 1.2rem;
-    overflow: hidden;
+    padding: 3.5rem 1.2rem 1.05rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     transform: translateY(10px);
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: 0ms;
 }
 
-.director-card-wrapper:hover .director-trajectory-overlay,
 .director-card-wrapper.is-active .director-trajectory-overlay {
     opacity: 1;
     pointer-events: auto;
     transition-delay: 260ms;
 }
 
-.director-card-wrapper:hover .director-trajectory-content,
 .director-card-wrapper.is-active .director-trajectory-content {
     transform: translateY(0);
     transition-delay: 260ms;
+}
+
+.director-trajectory-content > * {
+    flex-shrink: 0;
+}
+
+.director-trajectory-content:focus-visible {
+    outline: 2px solid var(--color-highlight);
+    outline-offset: -3px;
 }
 
 .presentation-quote-mark {
@@ -285,6 +314,13 @@ function toggleTrajectory() {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .director-offset-frame,
+    .director-photo,
+    .director-front-caption,
+    .director-trajectory-overlay,
+    .director-trajectory-content {
+        transition: none;
+    }
     .presentation-quote-mark {
         transition: none;
     }

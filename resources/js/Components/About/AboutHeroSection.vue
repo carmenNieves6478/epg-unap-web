@@ -70,7 +70,7 @@ function scrollToSection(id) {
         </div>
 
         <!-- Borde tipo papel rasgado igual que el Hero del Home -->
-        <PaperEdge placement="bottom" color="#ffffff" :layer="3" />
+        <PaperEdge placement="bottom" color="var(--color-surface)" :layer="3" />
     </section>
 </template>
 

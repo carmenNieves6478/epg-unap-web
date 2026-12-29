@@ -17,8 +17,8 @@ defineProps({
         aria-label="Nuestra Misión y Nuestra Visión"
     >
         <!-- Borde de papel rasgado en ambos extremos -->
-        <PaperEdge placement="top" color="#ffffff" :layer="3" />
-        <PaperEdge placement="bottom" color="#ffffff" :layer="3" />
+        <PaperEdge placement="top" color="var(--color-surface)" :layer="3" />
+        <PaperEdge placement="bottom" color="var(--color-surface)" :layer="3" />
         <GeometricBackgroundPatterns />
 
         <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
@@ -32,10 +32,9 @@ defineProps({
                         <AnimatedSectionHeading
                             id="about-mission-title"
                             title="Nuestra Misión"
-                            underline-color="#0D9488"
                             class="mt-2 font-display text-3xl font-extrabold tracking-tight text-main sm:text-4xl"
                         />
-                        <p class="mt-6 text-justify text-base leading-[1.85] text-slate-700 sm:text-[17px]">
+                        <p class="mt-6 text-left sm:text-justify text-base leading-[1.85] text-slate-700 sm:text-[17px]">
                             {{ missionVision.mission.statement }}
                         </p>
                     </ViewportReveal>
@@ -64,10 +63,9 @@ defineProps({
                         <AnimatedSectionHeading
                             id="about-vision-title"
                             title="Nuestra Visión"
-                            underline-color="#2563EB"
                             class="mt-2 font-display text-3xl font-extrabold tracking-tight text-main sm:text-4xl"
                         />
-                        <p class="mt-6 text-justify text-base leading-[1.85] text-slate-700 sm:text-[17px]">
+                        <p class="mt-6 text-left sm:text-justify text-base leading-[1.85] text-slate-700 sm:text-[17px]">
                             {{ missionVision.vision.statement }}
                         </p>
                     </ViewportReveal>

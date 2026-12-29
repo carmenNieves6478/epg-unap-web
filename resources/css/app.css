@@ -32,6 +32,7 @@
     --color-accent-dark: #0B463B;
     --color-accent-soft: #E6F4F1;
     --color-highlight: #FFC000;
+    --color-highlight-ink: #7A5A00;
     --color-heading-underline: var(--color-highlight);
 
     /* Uso excepcional institucional */

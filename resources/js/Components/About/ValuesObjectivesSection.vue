@@ -9,18 +9,18 @@ defineProps({
 
 const objectiveColors = [
     'var(--color-primary)',
-    '#2563EB',
-    '#D97706',
-    '#0D9488',
+    'var(--color-info)',
+    'var(--color-highlight-ink)',
+    'var(--color-accent)',
 ];
 
 const valueCheckColors = [
-    '#2563EB',
-    '#D97706',
-    '#DC2626',
-    '#0D9488',
+    'var(--color-info)',
+    'var(--color-highlight)',
+    'var(--color-secondary)',
+    'var(--color-accent)',
     'var(--color-primary)',
-    '#059669',
+    'var(--color-accent)',
 ];
 </script>
 
@@ -39,7 +39,6 @@ const valueCheckColors = [
                 <AnimatedSectionHeading
                     id="about-values-objectives-title"
                     title="Nuestros Valores y Objetivos"
-                    underline-color="#FFC000"
                     class="mt-2 font-display text-3xl font-extrabold tracking-tight text-primary sm:text-4xl"
                 />
                 <p class="mt-4 text-base leading-relaxed text-slate-600">
@@ -89,7 +88,7 @@ const valueCheckColors = [
                                     <h3 class="font-display text-lg font-bold leading-snug text-slate-900 sm:text-xl">
                                         {{ obj.title }}
                                     </h3>
-                                    <p class="mt-2 text-justify text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+                                    <p class="mt-2 text-left sm:text-justify text-sm leading-relaxed text-slate-600 sm:text-[15px]">
                                         {{ obj.description }}
                                     </p>
                                 </div>
@@ -228,7 +227,7 @@ const valueCheckColors = [
                         <h3 class="mt-3 font-display text-base font-bold text-slate-900">
                             {{ val.title }}
                         </h3>
-                        <p class="mt-1.5 text-justify text-sm leading-relaxed text-slate-600">
+                        <p class="mt-1.5 text-left sm:text-justify text-sm leading-relaxed text-slate-600">
                             {{ val.description }}
                         </p>
                     </div>

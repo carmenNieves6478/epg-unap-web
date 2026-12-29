@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import AnimatedSectionHeading from '../UI/AnimatedSectionHeading.vue';
 import ViewportReveal from '../UI/ViewportReveal.vue';
+import TabList from '../UI/TabList.vue';
 
 const props = defineProps({
     authorities: { type: Object, required: true },
@@ -18,6 +19,11 @@ const categoryCounts = computed(() => {
     }
     return counts;
 });
+
+const categoryTabs = computed(() => props.authorities.categories.map((category) => ({
+    key: category.key,
+    label: `${category.label} (${categoryCounts.value[category.key] || 0})`,
+})));
 
 function normalizeText(value) {
     return (value || '')
@@ -73,7 +79,6 @@ function categoryBadgeClass(category) {
                 <AnimatedSectionHeading
                     id="about-team-directory-title"
                     title="Nuestras Autoridades"
-                    underline-color="#0D9488"
                     class="mt-2 font-display text-3xl font-extrabold tracking-tight text-primary sm:text-4xl"
                 />
                 <p class="mt-3 text-base leading-relaxed text-slate-600">
@@ -84,31 +89,14 @@ function categoryBadgeClass(category) {
             <!-- Pestañas tipo carpeta + buscador en la misma fila por encima del panel -->
             <div class="mt-8">
                 <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-                    <div
-                        role="tablist"
-                        aria-label="Filtrar autoridades por nivel"
-                        class="ml-3 flex flex-wrap items-end gap-1.5"
-                    >
-                        <button
-                            v-for="cat in authorities.categories"
-                            :key="cat.key"
-                            type="button"
-                            role="tab"
-                            :aria-selected="selectedCategory === cat.key"
-                            class="rounded-t-md px-4 py-2 font-display text-xs font-bold tracking-wide transition sm:text-sm"
-                            :class="
-                                selectedCategory === cat.key
-                                    ? 'bg-primary text-white shadow-xs'
-                                    : 'border border-b-0 border-slate-200 bg-slate-200/70 text-slate-700 hover:bg-slate-200 hover:text-primary'
-                            "
-                            @click="selectedCategory = cat.key"
-                        >
-                            {{ cat.label }}
-                            <span class="ml-1 text-[11px] opacity-85">
-                                ({{ categoryCounts[cat.key] || 0 }})
-                            </span>
-                        </button>
-                    </div>
+                    <TabList
+                        id="authority-tab"
+                        v-model="selectedCategory"
+                        label="Filtrar autoridades por nivel"
+                        panel-id="authority-panel"
+                        :items="categoryTabs"
+                        class="ml-3"
+                    />
 
                     <div class="relative mb-2 w-full lg:mb-1.5 lg:w-72">
                         <svg
@@ -133,7 +121,7 @@ function categoryBadgeClass(category) {
                 </div>
 
                 <!-- Panel contenedor blanco tipo carpeta -->
-                <div class="rounded-md border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+                <div id="authority-panel" role="tabpanel" :aria-labelledby="`authority-tab-${selectedCategory}`" tabindex="0" class="rounded-md border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
                     <!-- Grilla de Autoridades -->
                     <div
                         v-if="filteredAuthorities.length"
@@ -182,7 +170,7 @@ function categoryBadgeClass(category) {
 
                             <p
                                 v-if="person.description"
-                                class="mt-2 text-justify text-xs leading-relaxed text-slate-600"
+                                class="mt-2 text-left sm:text-justify text-xs leading-relaxed text-slate-600"
                             >
                                 {{ person.description }}
                             </p>
