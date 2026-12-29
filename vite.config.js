@@ -16,7 +16,7 @@ export default defineConfig({
                 bunny('Plus Jakarta Sans', {
                     weights: [600, 700, 800],
                 }),
-                bunny('Fredericka the Great', {
+                bunny('Love Ya Like A Sister', {
                     weights: [400],
                 }),
             ],
