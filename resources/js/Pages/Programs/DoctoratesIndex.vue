@@ -5,6 +5,7 @@ import ProgramsHeroSection from '../../Components/Programs/ProgramsHeroSection.v
 import ProgramsCatalogSection from '../../Components/Programs/ProgramsCatalogSection.vue';
 
 defineProps({
+    admission: { type: Object, required: true },
     hero: { type: Object, required: true },
     programs: { type: Array, required: true },
 });
@@ -14,11 +15,12 @@ defineProps({
     <Head title="Doctorados — Escuela de Posgrado UNA Puno" />
 
     <PublicLayout>
-        <ProgramsHeroSection :hero="hero" />
+        <ProgramsHeroSection :hero="hero" :programs="programs" />
         <ProgramsCatalogSection
             base-path="/doctorados"
             level-label="Doctorado"
             :programs="programs"
+            :registration-deadline="admission.registration_deadline"
         />
     </PublicLayout>
 </template>

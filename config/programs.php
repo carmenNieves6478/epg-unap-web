@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'admission' => [
+        'registration_deadline' => '2027-03-17',
+    ],
     'masters' => [
         'hero' => [
             'eyebrow' => 'Oferta Académica · Admisión 2027',
@@ -8,9 +11,9 @@ return [
             'subtitle' => 'Programas de especialización e investigación aplicada orientados a potenciar tu liderazgo profesional y académico en el Sur Andino y el país.',
             'image' => '/images/academic-offer/maestrias.webp',
             'stats' => [
-                ['value' => '27', 'label' => 'Programas de Maestría'],
-                ['value' => '63', 'label' => 'Menciones activas 2027'],
-                ['value' => '4 753', 'label' => 'Vacantes Admisión 2027'],
+                ['metric' => 'programs', 'label' => 'Programas de Maestría'],
+                ['metric' => 'mentions', 'label' => 'Menciones activas 2027'],
+                ['metric' => 'total_vacancies', 'label' => 'Vacantes Admisión 2027'],
             ],
         ],
         'items' => [
@@ -978,9 +981,9 @@ return [
             'subtitle' => 'Formación doctoral de alto rigor científico orientada a la generación de conocimiento original, investigación aplicada y liderazgo académico.',
             'image' => '/images/academic-offer/doctorados.webp',
             'stats' => [
-                ['value' => '16', 'label' => 'Programas de Doctorado'],
-                ['value' => '1 022', 'label' => 'Vacantes Ordinario 2027'],
-                ['value' => '1 068', 'label' => 'Vacantes Totales (incl. CONADIS)'],
+                ['metric' => 'programs', 'label' => 'Programas de Doctorado'],
+                ['metric' => 'vacancies_ordinary', 'label' => 'Vacantes Ordinario 2027'],
+                ['metric' => 'total_vacancies', 'label' => 'Vacantes Totales (incl. CONADIS)'],
             ],
         ],
         'items' => [

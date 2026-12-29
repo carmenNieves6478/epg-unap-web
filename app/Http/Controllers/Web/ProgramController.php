@@ -11,6 +11,7 @@ class ProgramController extends Controller
     public function masters(): Response
     {
         return Inertia::render('Programs/MastersIndex', [
+            'admission' => config('programs.admission'),
             'hero' => config('programs.masters.hero'),
             'programs' => config('programs.masters.items'),
         ]);
@@ -19,6 +20,7 @@ class ProgramController extends Controller
     public function doctorates(): Response
     {
         return Inertia::render('Programs/DoctoratesIndex', [
+            'admission' => config('programs.admission'),
             'hero' => config('programs.doctorates.hero'),
             'programs' => config('programs.doctorates.items'),
         ]);

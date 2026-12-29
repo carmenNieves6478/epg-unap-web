@@ -1,8 +1,25 @@
 <script setup>
+import { computed } from 'vue';
 import PaperEdge from '../UI/PaperEdge.vue';
 
-defineProps({
+const props = defineProps({
     hero: { type: Object, required: true },
+    programs: { type: Array, required: true },
+});
+
+const numberFormat = new Intl.NumberFormat('es-PE');
+const statistics = computed(() => {
+    const totals = props.programs.reduce((summary, program) => ({
+        programs: summary.programs + 1,
+        mentions: summary.mentions + (program.mentions?.length || 0),
+        total_vacancies: summary.total_vacancies + Number(program.total_vacancies || 0),
+        vacancies_ordinary: summary.vacancies_ordinary + Number(program.vacancies_ordinary || 0),
+    }), { programs: 0, mentions: 0, total_vacancies: 0, vacancies_ordinary: 0 });
+
+    return (props.hero.stats || []).map((stat) => ({
+        label: stat.label,
+        value: numberFormat.formatToParts(totals[stat.metric]).map((part) => part.type === 'group' ? ' ' : part.value).join(''),
+    }));
 });
 </script>
 
@@ -42,11 +59,11 @@ defineProps({
 
             <!-- Franja sobria de cifras reales 2027 en una sola fila -->
             <dl
-                v-if="hero.stats?.length"
+                v-if="statistics.length"
                 class="mt-8 flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-white/20 pt-5"
             >
                 <div
-                    v-for="stat in hero.stats"
+                    v-for="stat in statistics"
                     :key="stat.label"
                     class="flex items-baseline gap-2.5"
                 >

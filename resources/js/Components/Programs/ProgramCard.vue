@@ -5,8 +5,11 @@ import { Link } from '@inertiajs/vue3';
 const props = defineProps({
     program: { type: Object, required: true },
     basePath: { type: String, required: true },
-    deadline: { type: String, default: '17 de marzo de 2027' },
+    registrationDeadline: { type: String, required: true },
 });
+
+const dateFormat = new Intl.DateTimeFormat('es-PE', { day: 'numeric', month: 'long', year: 'numeric' });
+const formattedDeadline = computed(() => dateFormat.format(new Date(`${props.registrationDeadline}T00:00:00`)));
 
 const shortFaculty = computed(() =>
     (props.program.unit || '')
@@ -67,7 +70,7 @@ const cardImage = computed(() => {
                         </svg>
                         <span>
                             <strong class="font-semibold text-main">Inscripciones hasta:</strong>
-                            {{ deadline }}
+                            <time :datetime="registrationDeadline">{{ formattedDeadline }}</time>
                         </span>
                     </p>
 

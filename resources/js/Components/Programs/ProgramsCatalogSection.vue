@@ -1,11 +1,12 @@
 <script setup>
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import ProgramCard from './ProgramCard.vue';
 
 const props = defineProps({
     basePath: { type: String, required: true },
     levelLabel: { type: String, default: 'Maestría' },
     programs: { type: Array, required: true },
+    registrationDeadline: { type: String, required: true },
     perPage: { type: Number, default: 9 },
 });
 
@@ -13,6 +14,8 @@ const searchQuery = ref('');
 const selectedArea = ref('all');
 const selectedModality = ref('all');
 const currentPage = ref(1);
+const catalog = ref(null);
+const resultsSummary = ref(null);
 
 function normalizeText(value) {
     return (value || '')
@@ -68,13 +71,15 @@ watch([searchQuery, selectedArea, selectedModality], () => {
     currentPage.value = 1;
 });
 
-function goToPage(page) {
+async function goToPage(page) {
     if (page < 1 || page > totalPages.value || page === currentPage.value) return;
     currentPage.value = page;
-    const section = document.getElementById('catalogo-programas');
-    if (section) {
-        const top = section.getBoundingClientRect().top + window.scrollY - 96;
-        window.scrollTo({ top, behavior: 'smooth' });
+    await nextTick();
+    if (catalog.value) {
+        const navbarHeight = document.querySelector('[data-site-navbar]')?.getBoundingClientRect().height || 0;
+        const top = Math.max(0, catalog.value.getBoundingClientRect().top + window.scrollY - navbarHeight - 16);
+        resultsSummary.value?.focus({ preventScroll: true });
+        window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     }
 }
 
@@ -88,6 +93,7 @@ function clearFilters() {
 <template>
     <section
         id="catalogo-programas"
+        ref="catalog"
         class="scroll-mt-24 bg-white py-12 lg:py-16"
         aria-label="Catálogo de programas"
     >
@@ -95,7 +101,7 @@ function clearFilters() {
             <!-- Barra limpia en una sola fila: Buscador + Área desplegable + Modalidad desplegable -->
             <div class="grid gap-3 md:grid-cols-12">
                 <!-- Buscador -->
-                <div class="relative md:col-span-6">
+                <div class="relative" :class="modalities.length > 1 ? 'md:col-span-6' : 'md:col-span-9'">
                     <svg
                         class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
                         viewBox="0 0 24 24"
@@ -147,7 +153,7 @@ function clearFilters() {
                 </div>
 
                 <!-- Desplegable Modalidad -->
-                <div class="relative md:col-span-3">
+                <div v-if="modalities.length > 1" class="relative md:col-span-3">
                     <select
                         v-model="selectedModality"
                         aria-label="Filtrar por modalidad"
@@ -179,7 +185,7 @@ function clearFilters() {
 
             <!-- Estado de resultados + limpiar filtros -->
             <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-                <p>
+                <p ref="resultsSummary" tabindex="-1" role="status" aria-live="polite" aria-atomic="true" class="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-main">
                     Mostrando
                     <span class="font-semibold text-slate-800">{{ paginatedPrograms.length }}</span>
                     de <span class="font-semibold text-slate-800">{{ filteredPrograms.length }}</span> programas
@@ -205,6 +211,7 @@ function clearFilters() {
                     :key="program.slug"
                     :program="program"
                     :base-path="basePath"
+                    :registration-deadline="registrationDeadline"
                 />
             </div>
 
