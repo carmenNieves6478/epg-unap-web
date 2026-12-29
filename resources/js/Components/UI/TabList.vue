@@ -36,17 +36,22 @@ async function handleKeydown(event, index) {
             <label :for="`${id}-select`" class="mb-2 block text-sm font-medium text-main">
                 {{ mobileLabel || label }}
             </label>
-            <select
-                :id="`${id}-select`"
-                :value="modelValue"
-                :aria-controls="panelId"
-                class="min-h-11 w-full rounded-md border border-subtle bg-surface px-3 py-2.5 text-sm text-main shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main"
-                @change="emit('update:modelValue', $event.target.value)"
-            >
-                <option v-for="item in items" :key="item.key" :value="item.key">
-                    {{ item.label }}
-                </option>
-            </select>
+            <div class="relative">
+                <select
+                    :id="`${id}-select`"
+                    :value="modelValue"
+                    :aria-controls="panelId"
+                    class="min-h-11 w-full appearance-none rounded-md border border-subtle bg-surface py-2.5 pl-3 pr-12 text-sm text-main shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main"
+                    @change="emit('update:modelValue', $event.target.value)"
+                >
+                    <option v-for="item in items" :key="item.key" :value="item.key">
+                        {{ item.label }}
+                    </option>
+                </select>
+                <svg class="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-main" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                </svg>
+            </div>
         </div>
         <div role="tablist" :aria-label="label" class="hidden flex-wrap items-end gap-1.5 md:flex">
             <button
