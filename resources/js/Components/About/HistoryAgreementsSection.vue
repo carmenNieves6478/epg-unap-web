@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import AcademicOfferCard from '../UI/AcademicOfferCard.vue';
 import AnimatedSectionHeading from '../UI/AnimatedSectionHeading.vue';
+import GeometricBackgroundPatterns from '../UI/GeometricBackgroundPatterns.vue';
 import ViewportReveal from '../UI/ViewportReveal.vue';
 
 const props = defineProps({
@@ -85,12 +86,14 @@ const featuredAgreementOffer = computed(() => ({
             </div>
         </div>
 
-        <!-- Bloque 2: Convenios y Cooperación (sobre superficie clara limpia) -->
+        <!-- Bloque 2: Convenios y Cooperación (sobre superficie clara con patrones geométricos sobrios) -->
         <div
             id="convenios"
-            class="scroll-mt-24 border-b border-slate-200/80 bg-slate-50 py-16 lg:py-24"
+            class="relative scroll-mt-24 border-b border-slate-200/80 bg-slate-50 py-16 lg:py-24"
         >
-            <div class="mx-auto max-w-7xl px-4 sm:px-6">
+            <GeometricBackgroundPatterns />
+
+            <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
                 <ViewportReveal :delay="80">
                     <p class="text-xs font-bold tracking-[0.18em] uppercase text-muted-text">
                         Alianzas estratégicas
