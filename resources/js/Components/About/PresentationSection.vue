@@ -85,12 +85,14 @@ function previewTrajectory() {
                             <button
                                 ref="trajectoryToggle"
                                 type="button"
-                                class="director-trajectory-toggle absolute top-3 right-3 z-10 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
+                                class="director-trajectory-toggle absolute inset-0 z-10 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight"
+                                :class="{ 'pointer-events-none': trajectoryVisible }"
                                 :aria-expanded="trajectoryVisible"
+                                :aria-label="trajectoryVisible ? 'Cerrar trayectoria académica del director' : 'Ver trayectoria académica del director'"
                                 aria-controls="director-trajectory"
                                 @click.stop="toggleTrajectory"
                             >
-                                {{ trajectoryVisible ? 'Cerrar trayectoria' : 'Ver trayectoria' }}
+                                <span class="sr-only">Trayectoria académica del director</span>
                             </button>
                             <!-- Marco amarillo desplazado (solo se desplaza hacia la derecha en hover) -->
                             <div class="director-offset-frame" aria-hidden="true" />
@@ -118,7 +120,7 @@ function previewTrajectory() {
 
                                 <!-- Capa de Trayectoria que aparece suavemente tras el zoom -->
                                 <div class="director-trajectory-overlay" :inert="!trajectoryVisible" :aria-hidden="!trajectoryVisible">
-                                    <div id="director-trajectory" class="director-trajectory-content" role="region" aria-label="Trayectoria académica del director" tabindex="0" @click.stop @focusin="showTrajectory = true">
+                                    <div id="director-trajectory" class="director-trajectory-content" role="region" aria-label="Trayectoria académica del director" tabindex="0" @click.stop="toggleTrajectory" @focusin="showTrajectory = true">
                                         <div class="border-b border-white/20 pb-2">
                                             <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-white/80">
                                                 Trayectoria Académica
@@ -265,7 +267,7 @@ function previewTrajectory() {
     display: flex;
     flex-direction: column;
     height: 100%;
-    padding: 3.5rem 1.2rem 1.05rem;
+    padding: 1.05rem 1.2rem;
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
