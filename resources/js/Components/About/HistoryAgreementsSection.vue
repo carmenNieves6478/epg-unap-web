@@ -77,7 +77,7 @@ const featuredAgreementOffer = computed(() => ({
                                 <article
                                     class="relative z-10 flex flex-1 flex-col rounded-md border border-white/20 bg-white/95 p-5 text-slate-900 shadow-lg backdrop-blur-xs transition hover:bg-white"
                                 >
-                                    <h4 class="font-display text-base font-bold text-slate-900">
+                                    <h4 class="font-display text-base font-bold text-main">
                                         {{ milestone.title }}
                                     </h4>
                                     <p class="mt-2 text-left sm:text-justify text-sm leading-relaxed text-slate-600">
@@ -103,7 +103,7 @@ const featuredAgreementOffer = computed(() => ({
                     <p class="text-xs font-bold tracking-[0.18em] uppercase text-muted-text">
                         Alianzas estratégicas
                     </p>
-                    <h3 class="mt-2 font-display text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">
+                    <h3 class="mt-2 font-display text-2xl font-extrabold tracking-tight text-main sm:text-3xl">
                         {{ agreements.title }}
                     </h3>
                     <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
@@ -159,7 +159,7 @@ const featuredAgreementOffer = computed(() => ({
                                         :key="item.country"
                                         class="rounded-md border border-slate-200/90 bg-slate-50/50 p-4 transition hover:border-primary/35 hover:bg-white hover:shadow-xs"
                                     >
-                                        <h4 class="font-display text-sm font-bold text-primary sm:text-base">
+                                        <h4 class="font-display text-sm font-bold text-main sm:text-base">
                                             {{ item.country }}
                                         </h4>
                                         <p class="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
@@ -177,7 +177,7 @@ const featuredAgreementOffer = computed(() => ({
                                         :key="item.name"
                                         class="rounded-md border border-slate-200/90 bg-slate-50/50 p-4 transition hover:border-primary/35 hover:bg-white hover:shadow-xs"
                                     >
-                                        <h4 class="font-display text-sm font-bold text-slate-900 sm:text-base">
+                                        <h4 class="font-display text-sm font-bold text-main sm:text-base">
                                             {{ item.name }}
                                         </h4>
                                         <p class="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
@@ -191,7 +191,7 @@ const featuredAgreementOffer = computed(() => ({
                                     class="grid gap-5 sm:grid-cols-2"
                                 >
                                     <div class="space-y-3">
-                                        <h4 class="text-xs font-bold tracking-[0.16em] uppercase text-muted-text">
+                                        <h4 class="text-xs font-bold tracking-[0.16em] uppercase text-main">
                                             Redes de Cooperación
                                         </h4>
                                         <div
@@ -209,7 +209,7 @@ const featuredAgreementOffer = computed(() => ({
                                     </div>
 
                                     <div class="space-y-3">
-                                        <h4 class="text-xs font-bold tracking-[0.16em] uppercase text-muted-text">
+                                        <h4 class="text-xs font-bold tracking-[0.16em] uppercase text-main">
                                             Beneficios para la Comunidad
                                         </h4>
                                         <div

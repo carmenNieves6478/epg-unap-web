@@ -79,7 +79,7 @@ function categoryBadgeClass(category) {
                 <AnimatedSectionHeading
                     id="about-team-directory-title"
                     title="Nuestras Autoridades"
-                    class="mt-2 font-display text-3xl font-extrabold tracking-tight text-primary sm:text-4xl"
+                    class="mt-2 font-display text-3xl font-extrabold tracking-tight text-main sm:text-4xl"
                 />
                 <p class="mt-3 text-base leading-relaxed text-slate-600">
                     Autoridades universitarias, Dirección de la Escuela de Posgrado, Coordinaciones Académicas y Directores de las 19 Unidades de Posgrado vigentes según la Directiva Académica 2027.
@@ -155,7 +155,7 @@ function categoryBadgeClass(category) {
                                     >
                                         {{ person.categoryLabel }}
                                     </span>
-                                    <h3 class="mt-1.5 font-display text-base font-bold leading-snug text-slate-900">
+                                    <h3 class="mt-1.5 font-display text-base font-bold leading-snug text-main">
                                         {{ person.name }}
                                     </h3>
                                 </div>

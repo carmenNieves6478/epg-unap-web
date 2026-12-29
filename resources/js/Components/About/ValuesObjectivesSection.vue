@@ -39,7 +39,7 @@ const valueCheckColors = [
                 <AnimatedSectionHeading
                     id="about-values-objectives-title"
                     title="Nuestros Valores y Objetivos"
-                    class="mt-2 font-display text-3xl font-extrabold tracking-tight text-primary sm:text-4xl"
+                    class="mt-2 font-display text-3xl font-extrabold tracking-tight text-main sm:text-4xl"
                 />
                 <p class="mt-4 text-base leading-relaxed text-slate-600">
                     Metas estratégicas que orientan nuestra gestión académica y los principios éticos que guían a nuestra comunidad.
@@ -48,7 +48,7 @@ const valueCheckColors = [
 
             <!-- Bloque 1: 4 Objetivos Estratégicos en grilla 2x2 con números tipo pizarra/manuscrito y mini diagramas -->
             <div class="mt-12">
-                <h3 class="text-xs font-bold tracking-[0.18em] uppercase text-muted-text">
+                <h3 class="text-xs font-bold tracking-[0.18em] uppercase text-main">
                     Objetivos Estratégicos
                 </h3>
 
@@ -85,7 +85,7 @@ const valueCheckColors = [
                                 </svg>
 
                                 <div>
-                                    <h3 class="font-display text-lg font-bold leading-snug text-slate-900 sm:text-xl">
+                                    <h3 class="font-display text-lg font-bold leading-snug text-main sm:text-xl">
                                         {{ obj.title }}
                                     </h3>
                                     <p class="mt-2 text-left sm:text-justify text-sm leading-relaxed text-slate-600 sm:text-[15px]">
@@ -201,7 +201,7 @@ const valueCheckColors = [
 
             <!-- Bloque 2: Franja inferior limpia con checkmarks manuscritos de colores — 6 Valores Institucionales -->
             <ViewportReveal class="mt-14 border-t border-slate-200 pt-10" :delay="140">
-                <h3 class="text-xs font-bold tracking-[0.18em] uppercase text-muted-text">
+                <h3 class="text-xs font-bold tracking-[0.18em] uppercase text-main">
                     Valores Institucionales
                 </h3>
 
@@ -224,7 +224,7 @@ const valueCheckColors = [
                         >
                             <path d="M4.5 13.2 9.2 18 19.8 6.5" />
                         </svg>
-                        <h3 class="mt-3 font-display text-base font-bold text-slate-900">
+                        <h3 class="mt-3 font-display text-base font-bold text-main">
                             {{ val.title }}
                         </h3>
                         <p class="mt-1.5 text-left sm:text-justify text-sm leading-relaxed text-slate-600">

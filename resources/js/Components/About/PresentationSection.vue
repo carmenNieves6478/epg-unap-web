@@ -47,7 +47,7 @@ function previewTrajectory() {
                     <AnimatedSectionHeading
                         id="about-presentation-title"
                         :title="presentation.title"
-                        class="font-display text-3xl font-extrabold tracking-tight text-primary sm:text-4xl"
+                        class="font-display text-3xl font-extrabold tracking-tight text-main sm:text-4xl"
                     />
 
                     <div class="mt-6 space-y-4 text-left sm:text-justify text-base leading-[1.78] text-slate-700 sm:text-[17px]">
