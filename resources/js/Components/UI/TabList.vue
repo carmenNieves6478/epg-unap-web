@@ -40,7 +40,7 @@ async function handleKeydown(event, index) {
                 :id="`${id}-select`"
                 :value="modelValue"
                 :aria-controls="panelId"
-                class="min-h-11 w-full rounded-md border border-subtle bg-surface px-3 py-2.5 text-sm text-main shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                class="min-h-11 w-full rounded-md border border-subtle bg-surface px-3 py-2.5 text-sm text-main shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main"
                 @change="emit('update:modelValue', $event.target.value)"
             >
                 <option v-for="item in items" :key="item.key" :value="item.key">
@@ -58,7 +58,7 @@ async function handleKeydown(event, index) {
                 :aria-selected="modelValue === item.key"
                 :aria-controls="panelId"
                 :tabindex="modelValue === item.key ? 0 : -1"
-                class="rounded-t-md px-4 py-2 font-display text-xs font-bold tracking-wide transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:text-sm"
+                class="rounded-t-md px-4 py-2 font-display text-xs font-bold tracking-wide transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main sm:text-sm"
                 :class="modelValue === item.key ? activeClass : 'border border-b-0 border-slate-200 bg-slate-200/70 text-slate-700 hover:bg-slate-200 hover:text-primary'"
                 @click="emit('update:modelValue', item.key)"
                 @keydown="handleKeydown($event, index)"
