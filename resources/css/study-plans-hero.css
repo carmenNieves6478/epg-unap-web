@@ -11,7 +11,7 @@
     --hero-promo-on-accent: #ffffff;
 }
 
-/* Resaltado amarillo (#FFDD4D) con borde tipo papel roto detrás de "PROGRAMAS" */
+/* Franja escalonada detrás del título del hero. */
 .ui-paint-highlight {
     position: relative;
     isolation: isolate;
@@ -28,9 +28,7 @@
     inset: -0.02em -0.06em -0.02em;
     content: '';
     background: var(--hero-promo-accent);
-    mask: url('../images/torn-paper-strip.svg') center / 100% 100% no-repeat;
-    -webkit-mask: url('../images/torn-paper-strip.svg') center / 100% 100% no-repeat;
-    transform: rotate(-1.5deg);
+    clip-path: polygon(2% 0, 98% 0, 98% 28%, 100% 28%, 99.5% 72%, 96% 72%, 96% 100%, 3% 100%, 3% 94%, 0 94%, 0 58%, 0.7% 58%, 0.7% 42%, 2% 42%);
     pointer-events: none;
 }
 
@@ -181,20 +179,6 @@
     text-transform: none;
     font-size: clamp(36px, 5vw, 62px);
     letter-spacing: -0.015em;
-}
-
-.study-plan-title-rays {
-    position: absolute;
-    inset-block-start: -0.18em;
-    inset-inline-end: -0.68em;
-    width: 0.58em;
-    height: 0.58em;
-    overflow: visible;
-    fill: none;
-    stroke: var(--hero-promo-accent);
-    stroke-width: 4.5;
-    stroke-linecap: round;
-    pointer-events: none;
 }
 
 .study-plan-public-header-content p {

@@ -47,9 +47,6 @@ defineProps({
                         <span>Conoce nuestros</span>
                         <strong class="ui-paint-highlight">
                             Programas
-                            <svg class="study-plan-title-rays" viewBox="0 0 64 60" aria-hidden="true">
-                                <path d="M8 25 29 3 M20 34 43 23 M23 48 61 53" />
-                            </svg>
                         </strong>
                     </h1>
 
