@@ -175,8 +175,10 @@
     position: relative;
     isolation: isolate;
     display: inline-block;
-    font-weight: 800;
-    font-style: italic;
+    font-family: var(--font-hero-title);
+    font-weight: 400;
+    font-style: normal;
+    text-transform: none;
     font-size: clamp(36px, 5vw, 62px);
     letter-spacing: -0.015em;
 }

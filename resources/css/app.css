@@ -8,6 +8,7 @@
     /* Tipografía */
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-hero-title: 'Fredericka the Great', Georgia, serif;
 
     /* Neutros (60%) */
     --color-page: #F8FAFC;
