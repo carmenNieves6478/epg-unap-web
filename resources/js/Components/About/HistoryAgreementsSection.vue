@@ -143,9 +143,10 @@ const featuredAgreementOffer = computed(() => ({
                                 id="agreement-tab"
                                 v-model="activeAgreementTab"
                                 label="Tipos de convenios"
+                                mobile-label="Tipo de convenio"
                                 panel-id="agreement-panel"
                                 :items="agreementTabs"
-                                class="ml-3"
+                                class="md:ml-3"
                             />
 
                             <!-- Panel contenedor blanco tipo carpeta debajo de las pestañas -->

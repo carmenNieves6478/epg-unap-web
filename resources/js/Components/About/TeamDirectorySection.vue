@@ -93,9 +93,10 @@ function categoryBadgeClass(category) {
                         id="authority-tab"
                         v-model="selectedCategory"
                         label="Filtrar autoridades por nivel"
+                        mobile-label="Filtrar por nivel"
                         panel-id="authority-panel"
                         :items="categoryTabs"
-                        class="ml-3"
+                        class="md:ml-3"
                     />
 
                     <div class="relative mb-2 w-full lg:mb-1.5 lg:w-72">
